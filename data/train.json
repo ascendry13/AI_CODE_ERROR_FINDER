@@ -1,0 +1,12 @@
+[
+    {
+      "input": "pritn('hello')",
+      "output": "print('hello')",
+      "explanation": "Typo in function name"
+    },
+    {
+      "input": "for i in range(5 print(i)",
+      "output": "for i in range(5): print(i)",
+      "explanation": "Missing closing bracket and colon"
+    }
+  ]

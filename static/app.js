@@ -215,11 +215,13 @@
   function updateDiffView(originalCode, fixedCode, langKey) {
     if (!diffEditor || !window.monaco) return;
     const monacoLang = (THEMES[langKey] || THEMES.auto).monacoLang;
-    if (diffOriginalModel) diffOriginalModel.dispose();
-    if (diffModifiedModel) diffModifiedModel.dispose();
+    const prevOrig = diffOriginalModel;
+    const prevMod = diffModifiedModel;
     diffOriginalModel = monaco.editor.createModel(originalCode, monacoLang);
     diffModifiedModel = monaco.editor.createModel(fixedCode, monacoLang);
     diffEditor.setModel({ original: diffOriginalModel, modified: diffModifiedModel });
+    if (prevOrig) prevOrig.dispose();
+    if (prevMod) prevMod.dispose();
   }
 
   async function runAnalyze() {

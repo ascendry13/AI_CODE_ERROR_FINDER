@@ -1,0 +1,2502 @@
+[
+  {
+    "input": "def check(data):\nreturn data * 27",
+    "output": "def check(data):\n    return data * 27",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('test.txt') as f\n    n = f.read()",
+    "output": "with open('test.txt') as f:\n    n = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "with open('hello.txt) as f:\n    value = f.read()",
+    "output": "with open('hello.txt') as f:\n    value = f.read()",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "try:\ntotal = int('37')\nexcept ValueError:\n    print('done'",
+    "output": "try:\n    total = int('37')\nexcept ValueError:\n    print('done')",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  },
+  {
+    "input": "value = [6, 37, 33]\nprint(len(value)",
+    "output": "value = [6, 37, 33]\nprint(len(value))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('test.txt') as f\nx = f.read()",
+    "output": "with open('test.txt') as f:\n    x = f.read()",
+    "explanation": "Missing ':' at the end of the statement; Incorrect indentation"
+  },
+  {
+    "input": "dfe greet(x, y):\n    return x + y",
+    "output": "def greet(x, y):\n    return x + y",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "with open('test.txt' as f:\n    data = f.read()",
+    "output": "with open('test.txt') as f:\n    data = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for count in range(45):\n    Print(count * 1)",
+    "output": "for count in range(45):\n    print(count * 1)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "if count > 24\nprint('hello')",
+    "output": "if count > 24:\n    print('hello')",
+    "explanation": "Incorrect indentation; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\ntotal = int('45')\nexcept ValueError:\n    print('finished')",
+    "output": "try:\n    total = int('45')\nexcept ValueError:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for data in range(47)\n    print(data * 17)",
+    "output": "for data in range(47):\n    print(data * 17)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "y = [47, 35, 39]\nprnt(len(y))",
+    "output": "y = [47, 35, 39]\nprint(len(y))",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "class Car\ndef __init__(self, y):\n        self.y = y",
+    "output": "class Car:\n    def __init__(self, y):\n        self.y = y",
+    "explanation": "Incorrect indentation; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "with open('python.txt) as f:\n    i = f.read()",
+    "output": "with open('python.txt') as f:\n    i = f.read()",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if data == 49:\n    print('ok')\nelse:\n    print('ok)",
+    "output": "if data == 49:\n    print('ok')\nelse:\n    print('ok')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "import math\nprnt(math.sqrt(39))",
+    "output": "import math\nprint(math.sqrt(39))",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "def add(num, y)\n    return num + y",
+    "output": "def add(num, y):\n    return num + y",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "df compute(n):\n    return n * 50",
+    "output": "def compute(n):\n    return n * 50",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "try\n    i = int('12')\nexcept ValueError:\nprint('test')",
+    "output": "try:\n    i = int('12')\nexcept ValueError:\n    print('test')",
+    "explanation": "Incorrect indentation; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(14):\n    pirnt(result * 46)",
+    "output": "for result in range(14):\n    print(result * 46)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "num = {'age': 12}\nprint(num['age')",
+    "output": "num = {'age': 12}\nprint(num['age'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "i = {'name': 6}\nprint(i['name])",
+    "output": "i = {'name': 6}\nprint(i['name'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "num = 23\nprnt(num + 14)",
+    "output": "num = 23\nprint(num + 14)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "y = [i * 12 for i in Range(35)]\nprint(y)",
+    "output": "y = [i * 12 for i in range(35)]\nprint(y)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "value = 14\nprnt(value + 32",
+    "output": "value = 14\nprint(value + 32)",
+    "explanation": "Typo: 'print' written as 'prnt'; Missing closing ')'"
+  },
+  {
+    "input": "i = [i * 13 for i in range(50)]\nprint(i",
+    "output": "i = [i * 13 for i in range(50)]\nprint(i)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "imprt math\nprint(math.sqrt(22))",
+    "output": "import math\nprint(math.sqrt(22))",
+    "explanation": "Typo: 'import' written as 'imprt'"
+  },
+  {
+    "input": "if result == 26:\n    print('start')\nelse:\nprint('start')",
+    "output": "if result == 26:\n    print('start')\nelse:\n    print('start')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "x = [i * 36 for i in range(9)\nprint(x)",
+    "output": "x = [i * 36 for i in range(9)]\nprint(x)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "x = [34, 26, 36]\npirnt(lne(x))",
+    "output": "x = [34, 26, 36]\nprint(len(x))",
+    "explanation": "Typo: 'len' written as 'lne'; Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "if n > 5:\nprint('finished')",
+    "output": "if n > 5:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    i = int('49')\nexcpet ValueError:\nprint('test')",
+    "output": "try:\n    i = int('49')\nexcept ValueError:\n    print('test')",
+    "explanation": "Incorrect indentation; Typo: 'except' written as 'excpet'"
+  },
+  {
+    "input": "try\n    total = int('19')\nexept ValueError:\n    print('done')",
+    "output": "try:\n    total = int('19')\nexcept ValueError:\n    print('done')",
+    "explanation": "Missing ':' at the end of the statement; Typo: 'except' written as 'exept'"
+  },
+  {
+    "input": "if count > 28:\n    print('finished)",
+    "output": "if count > 28:\n    print('finished')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "import math\npirnt(math.sqrt(35))",
+    "output": "import math\nprint(math.sqrt(35))",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "for n in range(27)\n    print(n * 15)",
+    "output": "for n in range(27):\n    print(n * 15)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "improt math\nprint(math.sqrt(9))",
+    "output": "import math\nprint(math.sqrt(9))",
+    "explanation": "Typo: 'import' written as 'improt'"
+  },
+  {
+    "input": "if i = 6:\n    print('done')\nelse:\n    print('ok')",
+    "output": "if i == 6:\n    print('done')\nelse:\n    print('ok')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "if value > 39:\nprint('hello')",
+    "output": "if value > 39:\n    print('hello')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "y = [i * 39 for i in range(41)\nprint(y)",
+    "output": "y = [i * 39 for i in range(41)]\nprint(y)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "for value in range(30)\n    print(value)",
+    "output": "for value in range(30):\n    print(value)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "x = [i * 18 for i in range(19)]\nPrint(x)",
+    "output": "x = [i * 18 for i in range(19)]\nprint(x)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "with open('hello.txt' as f:\n    num = f.read()",
+    "output": "with open('hello.txt') as f:\n    num = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "pritn('done')",
+    "output": "print('done')",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "while i < 31\n    i += 1",
+    "output": "while i < 31:\n    i += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\n    total = int('6')\nexcpet ValueError:\n    print('hello')",
+    "output": "try:\n    total = int('6')\nexcept ValueError:\n    print('hello')",
+    "explanation": "Typo: 'except' written as 'excpet'"
+  },
+  {
+    "input": "for x in range(13):\n    print(x * 28",
+    "output": "for x in range(13):\n    print(x * 28)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "num = [i * 45 for i in range(35)]\nprint(num",
+    "output": "num = [i * 45 for i in range(35)]\nprint(num)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def compute(result, x):\nreturn result + x",
+    "output": "def compute(result, x):\n    return result + x",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('start.txt') as f:\ncount = f.read()",
+    "output": "with open('start.txt') as f:\n    count = f.read()",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for n in range(7):\nprint(n)",
+    "output": "for n in range(7):\n    print(n)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    result = int('44'\nexcept ValueError:\n    print('world')",
+    "output": "try:\n    result = int('44')\nexcept ValueError:\n    print('world')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if num == 3\n    print('python')\nelse:\n    print('start')",
+    "output": "if num == 3:\n    print('python')\nelse:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = [i * 35 for i in range(34)\nprint(num)",
+    "output": "num = [i * 35 for i in range(34)]\nprint(num)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "with open('world.txt') as f\n    result = f.read()",
+    "output": "with open('world.txt') as f:\n    result = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def compute(num, i:\nreturn num + i",
+    "output": "def compute(num, i):\n    return num + i",
+    "explanation": "Incorrect indentation; Missing closing ')'"
+  },
+  {
+    "input": "def square(value:\n    return value * 9",
+    "output": "def square(value):\n    return value * 9",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    x = int('27')\nexept ValueError:\n    print('done')",
+    "output": "try:\n    x = int('27')\nexcept ValueError:\n    print('done')",
+    "explanation": "Typo: 'except' written as 'exept'"
+  },
+  {
+    "input": "if result > 23:\nprint('python'",
+    "output": "if result > 23:\n    print('python')",
+    "explanation": "Incorrect indentation; Missing closing ')'"
+  },
+  {
+    "input": "def multiply(num)\n    reutrn num * 5",
+    "output": "def multiply(num):\n    return num * 5",
+    "explanation": "Typo: 'return' written as 'reutrn'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try\n    result = int('44')\nexcept ValueError:\n    print('ok')",
+    "output": "try:\n    result = int('44')\nexcept ValueError:\n    print('ok')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = 4\npritn(num + 3)",
+    "output": "num = 4\nprint(num + 3)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for num in range(32):\nprint(num)",
+    "output": "for num in range(32):\n    print(num)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    y = int('44')\nexcept ValueError:\n    print('test)",
+    "output": "try:\n    y = int('44')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "num = 47\nprint(num + 38",
+    "output": "num = 47\nprint(num + 38)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if result == 16:\n    print('start)\nelse\n    print('start')",
+    "output": "if result == 16:\n    print('start')\nelse:\n    print('start')",
+    "explanation": "Missing closing quote; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "value = 43\npirnt(value + 46)",
+    "output": "value = 43\nprint(value + 46)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "while x < 11\n    x += 1",
+    "output": "while x < 11:\n    x += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "y = 20\nprnt(y + 27)",
+    "output": "y = 20\nprint(y + 27)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "result = [i * 30 for i in range(16)\nprint(result)",
+    "output": "result = [i * 30 for i in range(16)]\nprint(result)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "def square(count):\nreturn count * 29",
+    "output": "def square(count):\n    return count * 29",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "i = [38, 12, 15]\nprint(lne(i))",
+    "output": "i = [38, 12, 15]\nprint(len(i))",
+    "explanation": "Typo: 'len' written as 'lne'"
+  },
+  {
+    "input": "try:\n    n = int('49')\nexcept ValueError\n    print('finished')",
+    "output": "try:\n    n = int('49')\nexcept ValueError:\n    print('finished')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if n == 5:\n    print('done')\nelse:\n    print('ok'",
+    "output": "if n == 5:\n    print('done')\nelse:\n    print('ok')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if y > 8:\nprint('start')",
+    "output": "if y > 8:\n    print('start')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "num = {'score: 21}\nprint(num['score'])",
+    "output": "num = {'score': 21}\nprint(num['score'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for data in range(28)\n    print(data * 2)",
+    "output": "for data in range(28):\n    print(data * 2)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "with open('finished.txt' as f:\ny = f.read()",
+    "output": "with open('finished.txt') as f:\n    y = f.read()",
+    "explanation": "Incorrect indentation; Missing closing ')'"
+  },
+  {
+    "input": "x = {'id: 19}\nprint(x['id'])",
+    "output": "x = {'id': 19}\nprint(x['id'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for n in range(3):\n    pritn(n)",
+    "output": "for n in range(3):\n    print(n)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for count in range(9)\n    print(count)",
+    "output": "for count in range(9):\n    print(count)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def compute(value, x):\nreturn value + x",
+    "output": "def compute(value, x):\n    return value + x",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def total_sum(count)\n    return count * 49",
+    "output": "def total_sum(count):\n    return count * 49",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for total in range(9):\nprint(total)",
+    "output": "for total in range(9):\n    print(total)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def total_sum(value, count):\n    retrun value + count",
+    "output": "def total_sum(value, count):\n    return value + count",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "def total_sum(num):\nreturn num * 44",
+    "output": "def total_sum(num):\n    return num * 44",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count == 19:\n    print('ok')\nels:\n    print('start')",
+    "output": "if count == 19:\n    print('ok')\nelse:\n    print('start')",
+    "explanation": "Typo: 'else' written as 'els'"
+  },
+  {
+    "input": "class Person:\n    dfe __init__(self, num):\n        self.num = num",
+    "output": "class Person:\n    def __init__(self, num):\n        self.num = num",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "if count > 21:\n    print('hello)",
+    "output": "if count > 21:\n    print('hello')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "num = {'age': 47}\npirnt(num['age'])",
+    "output": "num = {'age': 47}\nprint(num['age'])",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "wile num < 41:\nnum += 1",
+    "output": "while num < 41:\n    num += 1",
+    "explanation": "Typo: 'while' written as 'wile'; Incorrect indentation"
+  },
+  {
+    "input": "x = [i * 37 for i in range(34)]\nprint(x",
+    "output": "x = [i * 37 for i in range(34)]\nprint(x)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "num = 9\nprnt(num + 32)",
+    "output": "num = 9\nprint(num + 32)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "while value < 10:\nvalue += 1",
+    "output": "while value < 10:\n    value += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "x = [i * 30 for i in range(30)]\npirnt(x)",
+    "output": "x = [i * 30 for i in range(30)]\nprint(x)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "data = {'name: 29}\nprint(data['name'])",
+    "output": "data = {'name': 29}\nprint(data['name'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if y == 24:\nprint('ok')\nelse:\n    print('done')",
+    "output": "if y == 24:\n    print('ok')\nelse:\n    print('done')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "class Student:\n    df __init__(self, total):\n        self.total = total",
+    "output": "class Student:\n    def __init__(self, total):\n        self.total = total",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "if num = 31:\n    prnt('world')\nelse:\n    print('ok')",
+    "output": "if num == 31:\n    print('world')\nelse:\n    print('ok')",
+    "explanation": "Used '=' instead of '=='; Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "if n = 49:\n    print('start')\nelse:\n    print('python')",
+    "output": "if n == 49:\n    print('start')\nelse:\n    print('python')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "for value in rage(36):\n    print(value * 45)",
+    "output": "for value in range(36):\n    print(value * 45)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "if num > 18:\nprint('python')",
+    "output": "if num > 18:\n    print('python')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "class Car:\n    dfe __init__(self, result):\n        self.result = result",
+    "output": "class Car:\n    def __init__(self, result):\n        self.result = result",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "for result in range(38):\n    print(result * 16",
+    "output": "for result in range(38):\n    print(result * 16)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if total == 33:\nprint('world')\nelse:\n    print('hello')",
+    "output": "if total == 33:\n    print('world')\nelse:\n    print('hello')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "import math\nprint(math.sqrt(34)",
+    "output": "import math\nprint(math.sqrt(34))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def process(count, num:\n    return count + num",
+    "output": "def process(count, num):\n    return count + num",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for num in Range(25):\n    pirnt(num * 39)",
+    "output": "for num in range(25):\n    print(num * 39)",
+    "explanation": "Typo: 'print' written as 'pirnt'; Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "try:\nx = int('27')\nexcpet ValueError:\n    print('hello')",
+    "output": "try:\n    x = int('27')\nexcept ValueError:\n    print('hello')",
+    "explanation": "Typo: 'except' written as 'excpet'; Incorrect indentation"
+  },
+  {
+    "input": "if count > 22:\nprint('finished'",
+    "output": "if count > 22:\n    print('finished')",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  },
+  {
+    "input": "count = 38\nprint(count + 26",
+    "output": "count = 38\nprint(count + 26)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "total = [i * 1 for i in range(1)]\nprnt(total)",
+    "output": "total = [i * 1 for i in range(1)]\nprint(total)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "total = 33\npirnt(total + 20)",
+    "output": "total = 33\nprint(total + 20)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "n = {'name': 24}\nprnt(n['name'])",
+    "output": "n = {'name': 24}\nprint(n['name'])",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "wile i < 41:\n    i += 1",
+    "output": "while i < 41:\n    i += 1",
+    "explanation": "Typo: 'while' written as 'wile'"
+  },
+  {
+    "input": "for num in range(29:\n    print(num)",
+    "output": "for num in range(29):\n    print(num)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "result = {'id': 50}\nprint(result['id')",
+    "output": "result = {'id': 50}\nprint(result['id'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "try\n    data = int('8')\nexcept ValueError:\n    print('finished')",
+    "output": "try:\n    data = int('8')\nexcept ValueError:\n    print('finished')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "with open('hello.txt') as f:\n    num = f.read(",
+    "output": "with open('hello.txt') as f:\n    num = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    x = int('42')\nexcept ValueError:\nprint('hello'",
+    "output": "try:\n    x = int('42')\nexcept ValueError:\n    print('hello')",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  },
+  {
+    "input": "def greet(value):\n    retrun value * 3",
+    "output": "def greet(value):\n    return value * 3",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "if result == 45:\n    print('start')\nelse:\n    print('hello)",
+    "output": "if result == 45:\n    print('start')\nelse:\n    print('hello')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for count in range(14):\n    print(count * 31",
+    "output": "for count in range(14):\n    print(count * 31)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    n = int('27')\nexcept ValueError:\n    pirnt('python')",
+    "output": "try:\n    n = int('27')\nexcept ValueError:\n    print('python')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "while total < 37\n    total += 1",
+    "output": "while total < 37:\n    total += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def multiply(total, count):\nreturn total + count",
+    "output": "def multiply(total, count):\n    return total + count",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    value = int('47)\nexcept ValueError:\n    print('start')",
+    "output": "try:\n    value = int('47')\nexcept ValueError:\n    print('start')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "print('hello'",
+    "output": "print('hello')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "x = [i * 19 for i in rage(44)]\nprint(x)",
+    "output": "x = [i * 19 for i in range(44)]\nprint(x)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "if num = 30:\n    pirnt('test')\nelse:\n    print('world')",
+    "output": "if num == 30:\n    print('test')\nelse:\n    print('world')",
+    "explanation": "Typo: 'print' written as 'pirnt'; Used '=' instead of '=='"
+  },
+  {
+    "input": "with open('world.txt) as f:\nresult = f.read()",
+    "output": "with open('world.txt') as f:\n    result = f.read()",
+    "explanation": "Incorrect indentation; Missing closing quote"
+  },
+  {
+    "input": "i = [i * 3 for i in range(23)]\nprint(i",
+    "output": "i = [i * 3 for i in range(23)]\nprint(i)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if i == 33:\nprint('hello')\nelse:\n    print('python')",
+    "output": "if i == 33:\n    print('hello')\nelse:\n    print('python')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def square(count:\n    return count * 21",
+    "output": "def square(count):\n    return count * 21",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for num in range(34):\nprint(num * 48)",
+    "output": "for num in range(34):\n    print(num * 48)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "data = [i * 8 for i in range(10)\nprint(data)",
+    "output": "data = [i * 8 for i in range(10)]\nprint(data)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "def process(data):\nreturn data * 30",
+    "output": "def process(data):\n    return data * 30",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "dfe process(i:\n    return i * 49",
+    "output": "def process(i):\n    return i * 49",
+    "explanation": "Typo: 'def' written as 'dfe'; Missing closing ')'"
+  },
+  {
+    "input": "with open('done.txt') as f\n    value = f.read()",
+    "output": "with open('done.txt') as f:\n    value = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if data = 12:\n    print('test')\nelse:\n    print('world')",
+    "output": "if data == 12:\n    print('test')\nelse:\n    print('world')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "if x > 30\n    print('python')",
+    "output": "if x > 30:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if y == 13:\nprint('python')\nelse:\n    print('done')",
+    "output": "if y == 13:\n    print('python')\nelse:\n    print('done')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if result > 38:\n    prnt('start')",
+    "output": "if result > 38:\n    print('start')",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "def add(value:\n    return value * 10",
+    "output": "def add(value):\n    return value * 10",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    y = int('1)\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    y = int('1')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "n = {'id: 34}\nprint(n['id'])",
+    "output": "n = {'id': 34}\nprint(n['id'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for x in range(23):\nprint(x)",
+    "output": "for x in range(23):\n    print(x)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "total = [i * 37 for i in range(15)\nprint(total)",
+    "output": "total = [i * 37 for i in range(15)]\nprint(total)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "if data > 28:\n    print('ok)",
+    "output": "if data > 28:\n    print('ok')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "count = {'age': 33}\nprint(count['age')",
+    "output": "count = {'age': 33}\nprint(count['age'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "while i < 12\n    i += 1",
+    "output": "while i < 12:\n    i += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "x = 14\npirnt(x + 16)",
+    "output": "x = 14\nprint(x + 16)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "def multiply(num)\n    return num * 29",
+    "output": "def multiply(num):\n    return num * 29",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if count = 43:\n    print('start')\nels:\n    print('ok')",
+    "output": "if count == 43:\n    print('start')\nelse:\n    print('ok')",
+    "explanation": "Typo: 'else' written as 'els'; Used '=' instead of '=='"
+  },
+  {
+    "input": "x = {'name': 49}\npritn(x['name'])",
+    "output": "x = {'name': 49}\nprint(x['name'])",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "if result = 46:\n    print('test')\nelse:\n    print('done')",
+    "output": "if result == 46:\n    print('test')\nelse:\n    print('done')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "if data = 19:\n    print('hello')\nelse:\n    print('finished')",
+    "output": "if data == 19:\n    print('hello')\nelse:\n    print('finished')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "imprt math\nprint(math.sqrt(8))",
+    "output": "import math\nprint(math.sqrt(8))",
+    "explanation": "Typo: 'import' written as 'imprt'"
+  },
+  {
+    "input": "try:\n    y = int('38')\nexcept ValueError:\n    print('test)",
+    "output": "try:\n    y = int('38')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def multiply(result):\nreturn result * 7",
+    "output": "def multiply(result):\n    return result * 7",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for result in range(11):\n    pritn(result * 49)",
+    "output": "for result in range(11):\n    print(result * 49)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "def multiply(x:\n    return x * 6",
+    "output": "def multiply(x):\n    return x * 6",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('test.txt') as f:\n    i = f.read(",
+    "output": "with open('test.txt') as f:\n    i = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "num = {'id': 27}\nprint(num['id')",
+    "output": "num = {'id': 27}\nprint(num['id'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "clas Person:\n    def __init__(self, value):\n        self.value = value",
+    "output": "class Person:\n    def __init__(self, value):\n        self.value = value",
+    "explanation": "Typo: 'class' written as 'clas'"
+  },
+  {
+    "input": "try:\n    result = int('22')\nexcept ValueError:\n    print('test'",
+    "output": "try:\n    result = int('22')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def greet(result, n)\n    return result + n",
+    "output": "def greet(result, n):\n    return result + n",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def square(value):\nreturn value * 32",
+    "output": "def square(value):\n    return value * 32",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "result = 9\nprint(result + 42",
+    "output": "result = 9\nprint(result + 42)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "i = {'score': 44}\npritn(i['score'])",
+    "output": "i = {'score': 44}\nprint(i['score'])",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "def add(num:\n    return num * 48",
+    "output": "def add(num):\n    return num * 48",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "result = {'score': 37}\nPrint(result['score'])",
+    "output": "result = {'score': 37}\nprint(result['score'])",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "if data > 18:\n    print('done'",
+    "output": "if data > 18:\n    print('done')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "value = [37, 36, 40]\npirnt(len(value))",
+    "output": "value = [37, 36, 40]\nprint(len(value))",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "if n > 9\n    print('python')",
+    "output": "if n > 9:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "value = {'id: 28}\nprint(value['id])",
+    "output": "value = {'id': 28}\nprint(value['id'])",
+    "explanation": "Missing closing quote; Missing closing quote"
+  },
+  {
+    "input": "while result < 8\n    result += 1",
+    "output": "while result < 8:\n    result += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "whlie data < 41:\n    data += 1",
+    "output": "while data < 41:\n    data += 1",
+    "explanation": "Typo: 'while' written as 'whlie'"
+  },
+  {
+    "input": "try\nn = int('16')\nexcept ValueError:\n    print('done')",
+    "output": "try:\n    n = int('16')\nexcept ValueError:\n    print('done')",
+    "explanation": "Missing ':' at the end of the statement; Incorrect indentation"
+  },
+  {
+    "input": "with open('hello.txt') as f:\ncount = f.read()",
+    "output": "with open('hello.txt') as f:\n    count = f.read()",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def process(count:\n    return count * 49",
+    "output": "def process(count):\n    return count * 49",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "y = 24\nprint(y + 9",
+    "output": "y = 24\nprint(y + 9)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if data > 2:\n    print('done)",
+    "output": "if data > 2:\n    print('done')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "while x < 26:\nx += 1",
+    "output": "while x < 26:\n    x += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('world.txt) as f:\n    value = f.read()",
+    "output": "with open('world.txt') as f:\n    value = f.read()",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if value > 1:\n    pritn('start')",
+    "output": "if value > 1:\n    print('start')",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for i in range(15)\n    print(i * 33)",
+    "output": "for i in range(15):\n    print(i * 33)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "i = {'age': 2}\nPrint(i['age'])",
+    "output": "i = {'age': 2}\nprint(i['age'])",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "data = [i * 9 for i in range(48)]\nprint(data",
+    "output": "data = [i * 9 for i in range(48)]\nprint(data)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('world.txt) as f:\n    x = f.read()",
+    "output": "with open('world.txt') as f:\n    x = f.read()",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "n = 20\nprint(n + 8",
+    "output": "n = 20\nprint(n + 8)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if y > 9:\n    Print('hello)",
+    "output": "if y > 9:\n    print('hello')",
+    "explanation": "Typo: 'print' written as 'Print'; Missing closing quote"
+  },
+  {
+    "input": "try:\nnum = int('2')\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    num = int('2')\nexcept ValueError:\n    print('test')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for value in range(38):\n    prnt(value * 29)",
+    "output": "for value in range(38):\n    print(value * 29)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "if count > 46:\n    print('done)",
+    "output": "if count > 46:\n    print('done')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def square(total)\n    return total * 29",
+    "output": "def square(total):\n    return total * 29",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(42)\n    print(result * 36",
+    "output": "for result in range(42):\n    print(result * 36)",
+    "explanation": "Missing closing ')'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "whlie result < 6:\n    result += 1",
+    "output": "while result < 6:\n    result += 1",
+    "explanation": "Typo: 'while' written as 'whlie'"
+  },
+  {
+    "input": "if total == 20:\nprint('world')\nelse:\n    print('python')",
+    "output": "if total == 20:\n    print('world')\nelse:\n    print('python')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\ncount = int('12')\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    count = int('12')\nexcept ValueError:\n    print('test')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if data == 23:\n    print('python')\nesle:\n    print('test')",
+    "output": "if data == 23:\n    print('python')\nelse:\n    print('test')",
+    "explanation": "Typo: 'else' written as 'esle'"
+  },
+  {
+    "input": "improt math\nPrint(math.sqrt(5))",
+    "output": "import math\nprint(math.sqrt(5))",
+    "explanation": "Typo: 'print' written as 'Print'; Typo: 'import' written as 'improt'"
+  },
+  {
+    "input": "def check(n, y):\nreturn n + y",
+    "output": "def check(n, y):\n    return n + y",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "count = 39\nprint(count + 49",
+    "output": "count = 39\nprint(count + 49)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def add(y)\n    return y * 6",
+    "output": "def add(y):\n    return y * 6",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "class Person\n    def __init__(self, x):\n        self.x = x",
+    "output": "class Person:\n    def __init__(self, x):\n        self.x = x",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(22):\nprint(result * 12)",
+    "output": "for result in range(22):\n    print(result * 12)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if num == 47:\n    print('world')\nesle:\n    print('python'",
+    "output": "if num == 47:\n    print('world')\nelse:\n    print('python')",
+    "explanation": "Missing closing ')'; Typo: 'else' written as 'esle'"
+  },
+  {
+    "input": "if count = 9:\n    print('done')\nelse:\n    print('ok')",
+    "output": "if count == 9:\n    print('done')\nelse:\n    print('ok')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "if i == 38:\n    print('ok')\nelse:\n    print('world'",
+    "output": "if i == 38:\n    print('ok')\nelse:\n    print('world')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for num in range(20:\n    print(num)",
+    "output": "for num in range(20):\n    print(num)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for n in range(18):\n    Print(n * 19)",
+    "output": "for n in range(18):\n    print(n * 19)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "for num in range(14):\n    print(num * 15",
+    "output": "for num in range(14):\n    print(num * 15)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "y = {'score: 10}\nprint(y['score'])",
+    "output": "y = {'score': 10}\nprint(y['score'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def total_sum(i, data)\n    return i + data",
+    "output": "def total_sum(i, data):\n    return i + data",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def check(result)\n    return result * 37",
+    "output": "def check(result):\n    return result * 37",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\n    result = int('44)\nexcept ValueError:\n    print('world')",
+    "output": "try:\n    result = int('44')\nexcept ValueError:\n    print('world')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "count = {'score: 38}\nprint(count['score'])",
+    "output": "count = {'score': 38}\nprint(count['score'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if i == 5:\nprint('finished')\nelse:\n    print('finished')",
+    "output": "if i == 5:\n    print('finished')\nelse:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if total = 29:\n    print('finished')\nelse:\n    print('finished')",
+    "output": "if total == 29:\n    print('finished')\nelse:\n    print('finished')",
+    "explanation": "Used '=' instead of '=='"
+  },
+  {
+    "input": "i = [i * 5 for i in range(26)]\npritn(i)",
+    "output": "i = [i * 5 for i in range(26)]\nprint(i)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "wile i < 28:\n    i += 1",
+    "output": "while i < 28:\n    i += 1",
+    "explanation": "Typo: 'while' written as 'wile'"
+  },
+  {
+    "input": "with open('world.txt') as f:\nvalue = f.read()",
+    "output": "with open('world.txt') as f:\n    value = f.read()",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count > 32:\n    print('done'",
+    "output": "if count > 32:\n    print('done')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "count = [47, 10, 36]\nprint(len(count)",
+    "output": "count = [47, 10, 36]\nprint(len(count))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for result in range(32:\n    print(result * 44)",
+    "output": "for result in range(32):\n    print(result * 44)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "num = 22\nprint(num + 15",
+    "output": "num = 22\nprint(num + 15)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    total = int('22')\nexcept ValueError:\n    print('test'",
+    "output": "try:\n    total = int('22')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    i = int('34)\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    i = int('34')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "num = {'score': 37}\nprint(num['score])",
+    "output": "num = {'score': 37}\nprint(num['score'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for value in Range(30):\n    print(value * 49)",
+    "output": "for value in range(30):\n    print(value * 49)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "df compute(i):\n    return i * 29",
+    "output": "def compute(i):\n    return i * 29",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "if data > 18:\n    print('done)",
+    "output": "if data > 18:\n    print('done')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for y in range(46):\nprint(y)",
+    "output": "for y in range(46):\n    print(y)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    i = int('7')\nexcept ValueError:\nprint('finished')",
+    "output": "try:\n    i = int('7')\nexcept ValueError:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('world.txt) as f\n    i = f.read()",
+    "output": "with open('world.txt') as f:\n    i = f.read()",
+    "explanation": "Missing closing quote; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def check(total, n):\nreturn total + n",
+    "output": "def check(total, n):\n    return total + n",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count > 8\n    print('done')",
+    "output": "if count > 8:\n    print('done')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = [i * 24 for i in rnage(16)]\nprint(num)",
+    "output": "num = [i * 24 for i in range(16)]\nprint(num)",
+    "explanation": "Typo: 'range' written as 'rnage'"
+  },
+  {
+    "input": "wile value < 3:\n    value += 1",
+    "output": "while value < 3:\n    value += 1",
+    "explanation": "Typo: 'while' written as 'wile'"
+  },
+  {
+    "input": "for total in range(31)\n    print(total * 27)",
+    "output": "for total in range(31):\n    print(total * 27)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for n in Range(11)\n    print(n)",
+    "output": "for n in range(11):\n    print(n)",
+    "explanation": "Typo: 'range' written as 'Range'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(13):\n    print(result * 14",
+    "output": "for result in range(13):\n    print(result * 14)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if result > 42:\nprint('world')",
+    "output": "if result > 42:\n    print('world')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "clas Account:\n    def __init__(self, num):\n        self.num = num",
+    "output": "class Account:\n    def __init__(self, num):\n        self.num = num",
+    "explanation": "Typo: 'class' written as 'clas'"
+  },
+  {
+    "input": "count = [27, 8, 8]\npritn(len(count))",
+    "output": "count = [27, 8, 8]\nprint(len(count))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for total in range(5):\n    pritn(total)",
+    "output": "for total in range(5):\n    print(total)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "def process(y:\n    return y * 34",
+    "output": "def process(y):\n    return y * 34",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for result in range(50)\n    print(result * 28)",
+    "output": "for result in range(50):\n    print(result * 28)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def total_sum(total, n:\nreturn total + n",
+    "output": "def total_sum(total, n):\n    return total + n",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  },
+  {
+    "input": "num = 42\npirnt(num + 4",
+    "output": "num = 42\nprint(num + 4)",
+    "explanation": "Missing closing ')'; Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "with open('start.txt) as f:\n    data = f.read()",
+    "output": "with open('start.txt') as f:\n    data = f.read()",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def add(i:\n    return i * 16",
+    "output": "def add(i):\n    return i * 16",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "n = {'score': 28}\nprint(n['score']",
+    "output": "n = {'score': 28}\nprint(n['score'])",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "class Student:\n    dfe __init__(self, result):\n        self.result = result",
+    "output": "class Student:\n    def __init__(self, result):\n        self.result = result",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "for i in range(48):\nprint(i)",
+    "output": "for i in range(48):\n    print(i)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('done.txt') as f\n    y = f.read()",
+    "output": "with open('done.txt') as f:\n    y = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = 24\nprnt(num + 24)",
+    "output": "num = 24\nprint(num + 24)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "for value in range(28):\nprint(value)",
+    "output": "for value in range(28):\n    print(value)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "total = 11\nprint(total + 44",
+    "output": "total = 11\nprint(total + 44)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "y = [5, 4, 29]\npritn(len(y))",
+    "output": "y = [5, 4, 29]\nprint(len(y))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "if count > 4:\n    pirnt('start')",
+    "output": "if count > 4:\n    print('start')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "for y in range(13:\n    print(y)",
+    "output": "for y in range(13):\n    print(y)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "while y < 9\n    y += 1",
+    "output": "while y < 9:\n    y += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\n    y = int('43)\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    y = int('43')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "improt math\nprint(math.sqrt(35))",
+    "output": "import math\nprint(math.sqrt(35))",
+    "explanation": "Typo: 'import' written as 'improt'"
+  },
+  {
+    "input": "if result == 14:\n    print('start')\nelse\n    print('python')",
+    "output": "if result == 14:\n    print('start')\nelse:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if x > 42:\n    print('ok)",
+    "output": "if x > 42:\n    print('ok')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "class Person:\n    def __init__(self, value):\n    self.value = value",
+    "output": "class Person:\n    def __init__(self, value):\n        self.value = value",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "while num < 40\n    num += 1",
+    "output": "while num < 40:\n    num += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if data == 36:\n    print('start')\nels:\n    print('python')",
+    "output": "if data == 36:\n    print('start')\nelse:\n    print('python')",
+    "explanation": "Typo: 'else' written as 'els'"
+  },
+  {
+    "input": "while y < 23:\ny += 1",
+    "output": "while y < 23:\n    y += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for result in range(11):\n    Print(result)",
+    "output": "for result in range(11):\n    print(result)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "dfe total_sum(i, n):\n    return i + n",
+    "output": "def total_sum(i, n):\n    return i + n",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "def check(count)\n    return count * 20",
+    "output": "def check(count):\n    return count * 20",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "while y < 32\n    y += 1",
+    "output": "while y < 32:\n    y += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "import math\npritn(math.sqrt(14))",
+    "output": "import math\nprint(math.sqrt(14))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "if value > 26\n    print('python')",
+    "output": "if value > 26:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "while i < 35\n    i += 1",
+    "output": "while i < 35:\n    i += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "x = {'name': 16}\nprnt(x['name'])",
+    "output": "x = {'name': 16}\nprint(x['name'])",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "dfe greet(total):\n    return total * 21",
+    "output": "def greet(total):\n    return total * 21",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "total = 3\npirnt(total + 21)",
+    "output": "total = 3\nprint(total + 21)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "if result == 28:\n    print('test')\nelse\n    print('python')",
+    "output": "if result == 28:\n    print('test')\nelse:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if n == 37:\n    print('done')\nelse:\n    print('ok)",
+    "output": "if n == 37:\n    print('done')\nelse:\n    print('ok')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for y in range(14):\nprint(y)",
+    "output": "for y in range(14):\n    print(y)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for n in rage(6):\n    print(n * 39)",
+    "output": "for n in range(6):\n    print(n * 39)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "if y > 47:\nprint('finished')",
+    "output": "if y > 47:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def square(i)\n    return i * 32",
+    "output": "def square(i):\n    return i * 32",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def multiply(x):\nreturn x * 20",
+    "output": "def multiply(x):\n    return x * 20",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if total > 29\n    print('start'",
+    "output": "if total > 29:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement; Missing closing ')'"
+  },
+  {
+    "input": "df check(num):\n    return num * 39",
+    "output": "def check(num):\n    return num * 39",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "y = {'name': 37}\nPrint(y['name'])",
+    "output": "y = {'name': 37}\nprint(y['name'])",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "count = [i * 6 for i in range(18)]\nPrint(count)",
+    "output": "count = [i * 6 for i in range(18)]\nprint(count)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "with open('hello.txt' as f:\n    n = f.read()",
+    "output": "with open('hello.txt') as f:\n    n = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "try:\n    data = int('13')\nexcept ValueError:\n    prnt('ok')",
+    "output": "try:\n    data = int('13')\nexcept ValueError:\n    print('ok')",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "for n in range(44):\nprint(n)",
+    "output": "for n in range(44):\n    print(n)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "i = {'score': 37\nprint(i['score'])",
+    "output": "i = {'score': 37}\nprint(i['score'])",
+    "explanation": "Missing closing '}'"
+  },
+  {
+    "input": "def compute(result, count:\n    return result + count",
+    "output": "def compute(result, count):\n    return result + count",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "while total < 30:\ntotal += 1",
+    "output": "while total < 30:\n    total += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "while y < 12:\ny += 1",
+    "output": "while y < 12:\n    y += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "num = {'name': 45\nprint(num['name'])",
+    "output": "num = {'name': 45}\nprint(num['name'])",
+    "explanation": "Missing closing '}'"
+  },
+  {
+    "input": "value = {'name': 26}\nprint(value['name])",
+    "output": "value = {'name': 26}\nprint(value['name'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "wile num < 8:\n    num += 1",
+    "output": "while num < 8:\n    num += 1",
+    "explanation": "Typo: 'while' written as 'wile'"
+  },
+  {
+    "input": "for value in range(22):\nprint(value)",
+    "output": "for value in range(22):\n    print(value)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "import math\nprint(math.sqrt(24)",
+    "output": "import math\nprint(math.sqrt(24))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for y in rage(34)\n    print(y * 3)",
+    "output": "for y in range(34):\n    print(y * 3)",
+    "explanation": "Typo: 'range' written as 'rage'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for n in range(7)\n    print(n * 22)",
+    "output": "for n in range(7):\n    print(n * 22)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\n    total = int('34)\nexcept ValueError\n    print('start')",
+    "output": "try:\n    total = int('34')\nexcept ValueError:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement; Missing closing quote"
+  },
+  {
+    "input": "for data in range(34):\n    Print(data)",
+    "output": "for data in range(34):\n    print(data)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "wile x < 34:\n    x += 1",
+    "output": "while x < 34:\n    x += 1",
+    "explanation": "Typo: 'while' written as 'wile'"
+  },
+  {
+    "input": "for value in rage(2):\n    print(value * 44)",
+    "output": "for value in range(2):\n    print(value * 44)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "i = {'name': 43}\nprint(i['name')",
+    "output": "i = {'name': 43}\nprint(i['name'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "pirnt('finished')",
+    "output": "print('finished')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "for result in range(27:\n    print(result * 43)",
+    "output": "for result in range(27):\n    print(result * 43)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for value in range(16):\n    print(value",
+    "output": "for value in range(16):\n    print(value)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if data == 42:\n    print('done')\nelse:\n    print('world)",
+    "output": "if data == 42:\n    print('done')\nelse:\n    print('world')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "data = [i * 45 for i in range(38)\nprint(data)",
+    "output": "data = [i * 45 for i in range(38)]\nprint(data)",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "num = 39\nprint(num + 4",
+    "output": "num = 39\nprint(num + 4)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('hello.txt') as f\n    x = f.read()",
+    "output": "with open('hello.txt') as f:\n    x = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if total == 4:\n    print('test')\nels:\n    print('finished'",
+    "output": "if total == 4:\n    print('test')\nelse:\n    print('finished')",
+    "explanation": "Missing closing ')'; Typo: 'else' written as 'els'"
+  },
+  {
+    "input": "import math\npritn(math.sqrt(45))",
+    "output": "import math\nprint(math.sqrt(45))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "def check(y:\n    return y * 29",
+    "output": "def check(y):\n    return y * 29",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "class Item:\n    def __init__(self, x:\n        self.x = x",
+    "output": "class Item:\n    def __init__(self, x):\n        self.x = x",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if y == 13:\n    print('done')\nelse\n    print('python')",
+    "output": "if y == 13:\n    print('done')\nelse:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(11):\nprint(result * 24)",
+    "output": "for result in range(11):\n    print(result * 24)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count == 36:\n    print('world')\nesle\n    print('python')",
+    "output": "if count == 36:\n    print('world')\nelse:\n    print('python')",
+    "explanation": "Typo: 'else' written as 'esle'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "try:\n    num = int('23')\nexcept ValueError:\n    pirnt('hello')",
+    "output": "try:\n    num = int('23')\nexcept ValueError:\n    print('hello')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "def total_sum(num):\n    retrun num * 13",
+    "output": "def total_sum(num):\n    return num * 13",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "try:\n    x = int('37'\nexcept ValueError:\n    pirnt('hello')",
+    "output": "try:\n    x = int('37')\nexcept ValueError:\n    print('hello')",
+    "explanation": "Missing closing ')'; Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "class Student:\n    def __init__(self, value):\n    self.value = value",
+    "output": "class Student:\n    def __init__(self, value):\n        self.value = value",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "class Account\n    def __init__(self, data):\n        self.data = data",
+    "output": "class Account:\n    def __init__(self, data):\n        self.data = data",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for total in range(28):\n    pirnt(total)",
+    "output": "for total in range(28):\n    print(total)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "try\n    value = int('11')\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    value = int('11')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "x = 28\nprint(x + 28",
+    "output": "x = 28\nprint(x + 28)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "result = [i * 28 for i in rage(38)]\nprint(result)",
+    "output": "result = [i * 28 for i in range(38)]\nprint(result)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "for num in rage(21):\n    prnt(num)",
+    "output": "for num in range(21):\n    print(num)",
+    "explanation": "Typo: 'range' written as 'rage'; Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "import math\nPrint(math.sqrt(21))",
+    "output": "import math\nprint(math.sqrt(21))",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "with open('ok.txt' as f:\ncount = f.read()",
+    "output": "with open('ok.txt') as f:\n    count = f.read()",
+    "explanation": "Incorrect indentation; Missing closing ')'"
+  },
+  {
+    "input": "def compute(result)\n    return result * 20",
+    "output": "def compute(result):\n    return result * 20",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "while y < 13\n    y += 1",
+    "output": "while y < 13:\n    y += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "dfe total_sum(data):\n    return data * 8",
+    "output": "def total_sum(data):\n    return data * 8",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "if n > 16:\n    print('test'",
+    "output": "if n > 16:\n    print('test')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "for result in range(3)\n    print(result * 33",
+    "output": "for result in range(3):\n    print(result * 33)",
+    "explanation": "Missing closing ')'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if y == 22:\n    print('ok')\nesle:\n    print('hello')",
+    "output": "if y == 22:\n    print('ok')\nelse:\n    print('hello')",
+    "explanation": "Typo: 'else' written as 'esle'"
+  },
+  {
+    "input": "if result = 28:\n    print('hello')\nels:\n    print('ok')",
+    "output": "if result == 28:\n    print('hello')\nelse:\n    print('ok')",
+    "explanation": "Typo: 'else' written as 'els'; Used '=' instead of '=='"
+  },
+  {
+    "input": "def total_sum(y, result):\n    retrun y + result",
+    "output": "def total_sum(y, result):\n    return y + result",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "if x > 38\n    print('start')",
+    "output": "if x > 38:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "x = {'id': 22}\nprint(x['id')",
+    "output": "x = {'id': 22}\nprint(x['id'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "num = 38\npritn(num + 2)",
+    "output": "num = 38\nprint(num + 2)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "try\n    total = int('10')\nexcept ValueError:\nprint('ok')",
+    "output": "try:\n    total = int('10')\nexcept ValueError:\n    print('ok')",
+    "explanation": "Missing ':' at the end of the statement; Incorrect indentation"
+  },
+  {
+    "input": "i = {'name': 25}\nPrint(i['name'])",
+    "output": "i = {'name': 25}\nprint(i['name'])",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "if total == 42\n    print('done)\nelse:\n    print('done')",
+    "output": "if total == 42:\n    print('done')\nelse:\n    print('done')",
+    "explanation": "Missing closing quote; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if y == 27\n    print('finished')\nelse\n    print('ok')",
+    "output": "if y == 27:\n    print('finished')\nelse:\n    print('ok')",
+    "explanation": "Missing ':' at the end of the statement; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if n > 39:\n    pirnt('world')",
+    "output": "if n > 39:\n    print('world')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "for value in range(44):\n    Print(value * 24)",
+    "output": "for value in range(44):\n    print(value * 24)",
+    "explanation": "Typo: 'print' written as 'Print'"
+  },
+  {
+    "input": "count = [i * 19 for i in Range(14)]\nprint(count)",
+    "output": "count = [i * 19 for i in range(14)]\nprint(count)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "if data > 50:\n    print('done'",
+    "output": "if data > 50:\n    print('done')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if num == 49:\nprint('python')\nelse:\n    print('start')",
+    "output": "if num == 49:\n    print('python')\nelse:\n    print('start')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "n = {'age': 28}\npirnt(n['age')",
+    "output": "n = {'age': 28}\nprint(n['age'])",
+    "explanation": "Missing closing ']'; Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "if y > 17\n    print('python')",
+    "output": "if y > 17:\n    print('python')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for result in range(37:\n    print(result)",
+    "output": "for result in range(37):\n    print(result)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "while count < 41:\ncount += 1",
+    "output": "while count < 41:\n    count += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "with open('test.txt' as f:\n    total = f.read()",
+    "output": "with open('test.txt') as f:\n    total = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if value > 49:\nprint('done')",
+    "output": "if value > 49:\n    print('done')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for i in range(43)\n    print(i * 8)",
+    "output": "for i in range(43):\n    print(i * 8)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for total in rage(49):\n    print(total * 18)",
+    "output": "for total in range(49):\n    print(total * 18)",
+    "explanation": "Typo: 'range' written as 'rage'"
+  },
+  {
+    "input": "for count in rnage(24)\n    print(count)",
+    "output": "for count in range(24):\n    print(count)",
+    "explanation": "Typo: 'range' written as 'rnage'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if count > 37:\n    print('start'",
+    "output": "if count > 37:\n    print('start')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "x = {'name': 31}\nprint(x['name')",
+    "output": "x = {'name': 31}\nprint(x['name'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "def check(y, total):\nreturn y + total",
+    "output": "def check(y, total):\n    return y + total",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "df compute(y):\n    return y * 16",
+    "output": "def compute(y):\n    return y * 16",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "with open('finished.txt' as f\n    i = f.read()",
+    "output": "with open('finished.txt') as f:\n    i = f.read()",
+    "explanation": "Missing ':' at the end of the statement; Missing closing ')'"
+  },
+  {
+    "input": "result = [42, 35, 27]\nprint(lenn(result))",
+    "output": "result = [42, 35, 27]\nprint(len(result))",
+    "explanation": "Typo: 'len' written as 'lenn'"
+  },
+  {
+    "input": "def square(total):\nreturn total * 8",
+    "output": "def square(total):\n    return total * 8",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if x == 42:\n    print('ok')\nelse:\nprint('hello')",
+    "output": "if x == 42:\n    print('ok')\nelse:\n    print('hello')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    y = int('18')\nexcpet ValueError:\n    print('world')",
+    "output": "try:\n    y = int('18')\nexcept ValueError:\n    print('world')",
+    "explanation": "Typo: 'except' written as 'excpet'"
+  },
+  {
+    "input": "x = [22, 43, 9]\nprint(lenn(x))",
+    "output": "x = [22, 43, 9]\nprint(len(x))",
+    "explanation": "Typo: 'len' written as 'lenn'"
+  },
+  {
+    "input": "try\n    x = int('24')\nexcept ValueError:\n    print('start')",
+    "output": "try:\n    x = int('24')\nexcept ValueError:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for total in range(2):\nprint(total)",
+    "output": "for total in range(2):\n    print(total)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "while total < 14:\ntotal += 1",
+    "output": "while total < 14:\n    total += 1",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "value = {'id': 13}\npritn(value['id'])",
+    "output": "value = {'id': 13}\nprint(value['id'])",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "num = [39, 31, 43\nprint(len(num))",
+    "output": "num = [39, 31, 43]\nprint(len(num))",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "if value == 17:\n    print('start')\nelse\n    print('test')",
+    "output": "if value == 17:\n    print('start')\nelse:\n    print('test')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for x in range(25:\nprint(x * 17)",
+    "output": "for x in range(25):\n    print(x * 17)",
+    "explanation": "Incorrect indentation; Missing closing ')'"
+  },
+  {
+    "input": "with open('test.txt' as f\n    i = f.read()",
+    "output": "with open('test.txt') as f:\n    i = f.read()",
+    "explanation": "Missing ':' at the end of the statement; Missing closing ')'"
+  },
+  {
+    "input": "def multiply(n):\n    reutrn n * 3",
+    "output": "def multiply(n):\n    return n * 3",
+    "explanation": "Typo: 'return' written as 'reutrn'"
+  },
+  {
+    "input": "total = {'age': 25}\nprint(total['age])",
+    "output": "total = {'age': 25}\nprint(total['age'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if total > 38:\n    print('start",
+    "output": "if total > 38:\n    print('start')",
+    "explanation": "Missing closing quote; Missing closing ')'"
+  },
+  {
+    "input": "df total_sum(y, n):\n    return y + n",
+    "output": "def total_sum(y, n):\n    return y + n",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "for x in range(31)\n    print(x)",
+    "output": "for x in range(31):\n    print(x)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def process(n, x):\nreturn n + x",
+    "output": "def process(n, x):\n    return n + x",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def multiply(y, value:\n    return y + value",
+    "output": "def multiply(y, value):\n    return y + value",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def check(x:\n    reutrn x * 44",
+    "output": "def check(x):\n    return x * 44",
+    "explanation": "Typo: 'return' written as 'reutrn'; Missing closing ')'"
+  },
+  {
+    "input": "try:\nresult = int('34')\nexcept ValueError:\n    print('ok')",
+    "output": "try:\n    result = int('34')\nexcept ValueError:\n    print('ok')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def process(result, total)\nreturn result + total",
+    "output": "def process(result, total):\n    return result + total",
+    "explanation": "Incorrect indentation; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if value > 7:\nprint('hello')",
+    "output": "if value > 7:\n    print('hello')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "i = [19, 46, 11]\nprint(lne(i))",
+    "output": "i = [19, 46, 11]\nprint(len(i))",
+    "explanation": "Typo: 'len' written as 'lne'"
+  },
+  {
+    "input": "try:\n    y = int('9')\nexcept ValueError:\nprint('finished')",
+    "output": "try:\n    y = int('9')\nexcept ValueError:\n    print('finished')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    n = int('9')\nexcept ValueError:\nprint('start')",
+    "output": "try:\n    n = int('9')\nexcept ValueError:\n    print('start')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "try:\n    value = int('2'\nexcept ValueError:\n    print('test')",
+    "output": "try:\n    value = int('2')\nexcept ValueError:\n    print('test')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if i > 33\n    print('finished')",
+    "output": "if i > 33:\n    print('finished')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for value in Range(12):\n    print(value * 4)",
+    "output": "for value in range(12):\n    print(value * 4)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "result = 6\nprint(result + 2",
+    "output": "result = 6\nprint(result + 2)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "num = {'name': 31}\nprint(num['name])",
+    "output": "num = {'name': 31}\nprint(num['name'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def square(y, value):\nreturn y + value",
+    "output": "def square(y, value):\n    return y + value",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for result in range(39):\n    prnt(result * 34)",
+    "output": "for result in range(39):\n    print(result * 34)",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "def add(i, value):\n    retrun i + value",
+    "output": "def add(i, value):\n    return i + value",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "def check(count, y)\n    return count + y",
+    "output": "def check(count, y):\n    return count + y",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = [43, 31, 1]\npritn(len(num))",
+    "output": "num = [43, 31, 1]\nprint(len(num))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for value in Range(16):\n    print(value * 27)",
+    "output": "for value in range(16):\n    print(value * 27)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "try:\n    x = int('31')\nexcpet ValueError:\n    print('start')",
+    "output": "try:\n    x = int('31')\nexcept ValueError:\n    print('start')",
+    "explanation": "Typo: 'except' written as 'excpet'"
+  },
+  {
+    "input": "def add(total, count)\nreturn total + count",
+    "output": "def add(total, count):\n    return total + count",
+    "explanation": "Incorrect indentation; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "class Account:\n    df __init__(self, result):\n        self.result = result",
+    "output": "class Account:\n    def __init__(self, result):\n        self.result = result",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "result = [1, 35, 31]\nprnt(len(result))",
+    "output": "result = [1, 35, 31]\nprint(len(result))",
+    "explanation": "Typo: 'print' written as 'prnt'"
+  },
+  {
+    "input": "for total in rnage(46):\n    print(total)",
+    "output": "for total in range(46):\n    print(total)",
+    "explanation": "Typo: 'range' written as 'rnage'"
+  },
+  {
+    "input": "num = [1, 20, 3]\nprint(len(num)",
+    "output": "num = [1, 20, 3]\nprint(len(num))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "x = {'id: 44}\nprint(x['id'])",
+    "output": "x = {'id': 44}\nprint(x['id'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "if x > 16:\n    print('world'",
+    "output": "if x > 16:\n    print('world')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "improt math\nprint(math.sqrt(30))",
+    "output": "import math\nprint(math.sqrt(30))",
+    "explanation": "Typo: 'import' written as 'improt'"
+  },
+  {
+    "input": "if y == 9:\n    print('ok')\nels:\n    print('finished)",
+    "output": "if y == 9:\n    print('ok')\nelse:\n    print('finished')",
+    "explanation": "Missing closing quote; Typo: 'else' written as 'els'"
+  },
+  {
+    "input": "def greet(data, n:\n    return data + n",
+    "output": "def greet(data, n):\n    return data + n",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('test.txt') as f:\n    result = f.read(",
+    "output": "with open('test.txt') as f:\n    result = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def multiply(num, x):\n    retrun num + x",
+    "output": "def multiply(num, x):\n    return num + x",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "try:\n    count = int('43')\nexcept ValueError\n    print('start')",
+    "output": "try:\n    count = int('43')\nexcept ValueError:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def multiply(n):\nreturn n * 15",
+    "output": "def multiply(n):\n    return n * 15",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "count = {'id': 33}\nprint(count['id')",
+    "output": "count = {'id': 33}\nprint(count['id'])",
+    "explanation": "Missing closing ']'"
+  },
+  {
+    "input": "import math\npritn(math.sqrt(30))",
+    "output": "import math\nprint(math.sqrt(30))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for num in range(14):\n    pritn(num * 12)",
+    "output": "for num in range(14):\n    print(num * 12)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "for n in range(4)\n    print(n * 29)",
+    "output": "for n in range(4):\n    print(n * 29)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for x in range(32)\n    print(x * 50)",
+    "output": "for x in range(32):\n    print(x * 50)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "y = [i * 18 for i in range(49)]\nprint(y",
+    "output": "y = [i * 18 for i in range(49)]\nprint(y)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('python.txt') as f:\nn = f.read()",
+    "output": "with open('python.txt') as f:\n    n = f.read()",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count > 22:\n    print('python)",
+    "output": "if count > 22:\n    print('python')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for num in range(18):\nprint(num)",
+    "output": "for num in range(18):\n    print(num)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if y == 35:\n    print('hello)\nelse:\n    print(hello')",
+    "output": "if y == 35:\n    print('hello')\nelse:\n    print('hello')",
+    "explanation": "Missing closing quote; Missing closing quote"
+  },
+  {
+    "input": "if data == 48:\n    print('hello'\nelse:\n    print('ok')",
+    "output": "if data == 48:\n    print('hello')\nelse:\n    print('ok')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if total > 23\n    print('hello')",
+    "output": "if total > 23:\n    print('hello')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "class Student:\ndef __init__(self, num):\n        self.num = num",
+    "output": "class Student:\n    def __init__(self, num):\n        self.num = num",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def greet(value, count)\n    return value + count",
+    "output": "def greet(value, count):\n    return value + count",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for count in range(1)\n    print(count)",
+    "output": "for count in range(1):\n    print(count)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "for value in range(30):\n    pritn(value)",
+    "output": "for value in range(30):\n    print(value)",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "with open('start.txt') as f:\ndata = f.read()",
+    "output": "with open('start.txt') as f:\n    data = f.read()",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "def greet(num:\n    return num * 9",
+    "output": "def greet(num):\n    return num * 9",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "n = {'age': 36}\nprint(n['age])",
+    "output": "n = {'age': 36}\nprint(n['age'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def add(count):\nreturn count * 48",
+    "output": "def add(count):\n    return count * 48",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "dfe process(count):\n    return count * 42",
+    "output": "def process(count):\n    return count * 42",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "i = 10\nprint(i + 15",
+    "output": "i = 10\nprint(i + 15)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "while num < 34\n    num += 1",
+    "output": "while num < 34:\n    num += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "class Car\n    dfe __init__(self, num):\n        self.num = num",
+    "output": "class Car:\n    def __init__(self, num):\n        self.num = num",
+    "explanation": "Typo: 'def' written as 'dfe'; Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def process(data)\n    return data * 42",
+    "output": "def process(data):\n    return data * 42",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def total_sum(data, total:\n    return data + total",
+    "output": "def total_sum(data, total):\n    return data + total",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('start.txt') as f:\n    result = f.read(",
+    "output": "with open('start.txt') as f:\n    result = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('start.txt') as f\n    result = f.read()",
+    "output": "with open('start.txt') as f:\n    result = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def compute(data:\n    return data * 43",
+    "output": "def compute(data):\n    return data * 43",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if total == 2:\nprint('hello')\nesle:\n    print('finished')",
+    "output": "if total == 2:\n    print('hello')\nelse:\n    print('finished')",
+    "explanation": "Typo: 'else' written as 'esle'; Incorrect indentation"
+  },
+  {
+    "input": "calss Account:\n    def __init__(self, data):\n        self.data = data",
+    "output": "class Account:\n    def __init__(self, data):\n        self.data = data",
+    "explanation": "Typo: 'class' written as 'calss'"
+  },
+  {
+    "input": "df compute(data):\n    return data * 7",
+    "output": "def compute(data):\n    return data * 7",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "if i > 43:\nprint('done')",
+    "output": "if i > 43:\n    print('done')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if count > 4:\nprint('ok')",
+    "output": "if count > 4:\n    print('ok')",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "for data in range(35)\n    print(data)",
+    "output": "for data in range(35):\n    print(data)",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "while total < 23\n    total += 1",
+    "output": "while total < 23:\n    total += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if total == 41:\n    print('hello)\nelse:\n    print('ok')",
+    "output": "if total == 41:\n    print('hello')\nelse:\n    print('ok')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "def square(value\n    return value * 44",
+    "output": "def square(value):\n    return value * 44",
+    "explanation": "Missing ':' at the end of the statement; Missing closing ')'"
+  },
+  {
+    "input": "for count in rnage(18):\n    print(count * 9)",
+    "output": "for count in range(18):\n    print(count * 9)",
+    "explanation": "Typo: 'range' written as 'rnage'"
+  },
+  {
+    "input": "for x in rnage(38):\n    print(x)",
+    "output": "for x in range(38):\n    print(x)",
+    "explanation": "Typo: 'range' written as 'rnage'"
+  },
+  {
+    "input": "import math\nprint(math.sqrt(32)",
+    "output": "import math\nprint(math.sqrt(32))",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "df multiply(n, x):\n    return n + x",
+    "output": "def multiply(n, x):\n    return n + x",
+    "explanation": "Typo: 'def' written as 'df'"
+  },
+  {
+    "input": "if data > 21:\n    print('done'",
+    "output": "if data > 21:\n    print('done')",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def greet(n, data)\n    return n + data",
+    "output": "def greet(n, data):\n    return n + data",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if result == 13:\n    pritn('world')\nelse:\n    print('test')",
+    "output": "if result == 13:\n    print('world')\nelse:\n    print('test')",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "if x == 37:\n    print('done)\nelse:\n    print('start')",
+    "output": "if x == 37:\n    print('done')\nelse:\n    print('start')",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "class Person:\n    def __init__(self, count:\n        self.count = count",
+    "output": "class Person:\n    def __init__(self, count):\n        self.count = count",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "def total_sum(i, n)\n    return i + n",
+    "output": "def total_sum(i, n):\n    return i + n",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "while result < 38\n    result += 1",
+    "output": "while result < 38:\n    result += 1",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "if count > 22\n    print('start')",
+    "output": "if count > 22:\n    print('start')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "with open('ok.txt') as f\n    result = f.read()",
+    "output": "with open('ok.txt') as f:\n    result = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "n = {'score: 26}\nprint(n['score'])",
+    "output": "n = {'score': 26}\nprint(n['score'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for i in range(23):\nprint(i",
+    "output": "for i in range(23):\n    print(i)",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  },
+  {
+    "input": "with open('python.txt' as f:\n    total = f.read()",
+    "output": "with open('python.txt') as f:\n    total = f.read()",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "with open('world.txt') as f\n    y = f.read()",
+    "output": "with open('world.txt') as f:\n    y = f.read()",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "class Item:\n    def __init__(self, total):\n    self.total = total",
+    "output": "class Item:\n    def __init__(self, total):\n        self.total = total",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "total = [i * 17 for i in range(14]\nprint(total)",
+    "output": "total = [i * 17 for i in range(14)]\nprint(total)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "if x == 25\n    print('test')\nelse:\n    print('ok')",
+    "output": "if x == 25:\n    print('test')\nelse:\n    print('ok')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "i = 50\npirnt(i + 10)",
+    "output": "i = 50\nprint(i + 10)",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "import math\npritn(math.sqrt(43))",
+    "output": "import math\nprint(math.sqrt(43))",
+    "explanation": "Typo: 'print' written as 'pritn'"
+  },
+  {
+    "input": "if value = 50:\n    print('test')\nelse:\n    print('hello'",
+    "output": "if value == 50:\n    print('test')\nelse:\n    print('hello')",
+    "explanation": "Used '=' instead of '=='; Missing closing ')'"
+  },
+  {
+    "input": "total = {'id': 36}\nprint(total['id])",
+    "output": "total = {'id': 36}\nprint(total['id'])",
+    "explanation": "Missing closing quote"
+  },
+  {
+    "input": "for result in Range(14):\n    print(result)",
+    "output": "for result in range(14):\n    print(result)",
+    "explanation": "Typo: 'range' written as 'Range'"
+  },
+  {
+    "input": "if data > 49:\n    pirnt('done')",
+    "output": "if data > 49:\n    print('done')",
+    "explanation": "Typo: 'print' written as 'pirnt'"
+  },
+  {
+    "input": "if result == 16\n    print('finished')\nelse:\n    print('world')",
+    "output": "if result == 16:\n    print('finished')\nelse:\n    print('world')",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "def greet(total, y):\n    retrun total + y",
+    "output": "def greet(total, y):\n    return total + y",
+    "explanation": "Typo: 'return' written as 'retrun'"
+  },
+  {
+    "input": "for n in range(25):\nprint(n)",
+    "output": "for n in range(25):\n    print(n)",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "dfe multiply(data, num):\n    return data + num",
+    "output": "def multiply(data, num):\n    return data + num",
+    "explanation": "Typo: 'def' written as 'dfe'"
+  },
+  {
+    "input": "for y in range(46):\n    print(y * 9",
+    "output": "for y in range(46):\n    print(y * 9)",
+    "explanation": "Missing closing ')'"
+  },
+  {
+    "input": "improt math\nprint(math.sqrt(40))",
+    "output": "import math\nprint(math.sqrt(40))",
+    "explanation": "Typo: 'import' written as 'improt'"
+  },
+  {
+    "input": "def greet(result)\n    return result * 39",
+    "output": "def greet(result):\n    return result * 39",
+    "explanation": "Missing ':' at the end of the statement"
+  },
+  {
+    "input": "num = {'id': 19\nprint(num['id'])",
+    "output": "num = {'id': 19}\nprint(num['id'])",
+    "explanation": "Missing closing '}'"
+  },
+  {
+    "input": "def total_sum(value, num):\nreturn value + num",
+    "output": "def total_sum(value, num):\n    return value + num",
+    "explanation": "Incorrect indentation"
+  },
+  {
+    "input": "if x == 33:\n    print('test')\nelse:\nprint('hello'",
+    "output": "if x == 33:\n    print('test')\nelse:\n    print('hello')",
+    "explanation": "Missing closing ')'; Incorrect indentation"
+  }
+]

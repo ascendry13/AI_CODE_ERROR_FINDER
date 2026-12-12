@@ -1,8 +1,8 @@
 """Generate synthetic (buggy -> fixed) Python pairs and write train/val/test splits.
 
 Usage (from the project root):
-    python utils/generate_data.py --n 5000
-    python utils/generate_data.py --n 5000 --merge     # also keep rows already in data/train.json
+    python utils/generate_data.py --n 8000
+    python utils/generate_data.py --n 8000 --merge     # also keep rows already in data/train.json
 """
 import argparse
 import ast
@@ -31,11 +31,12 @@ def templates(r):
     f, c = r.choice(FUNCS), r.choice(CLASSES)
     return [
         f"print('{s}')",
+        f'print("{s}")',
         f"{v} = {n}\nprint({v} + {n2})",
         f"for {v} in range({n}):\n    print({v})",
         f"for {v} in range({n}):\n    print({v} * {n2})",
         f"if {v} > {n}:\n    print('{s}')",
-        f"if {v} == {n}:\n    print('{s}')\nelse:\n    print('{s2}')",
+        f'if {v} == {n}:\n    print("{s}")\nelse:\n    print("{s2}")',
         f"def {f}({v}, {v2}):\n    return {v} + {v2}",
         f"def {f}({v}):\n    return {v} * {n}",
         f"while {v} < {n}:\n    {v} += 1",
@@ -46,6 +47,20 @@ def templates(r):
         f"with open('{s}.txt') as f:\n    {v} = f.read()",
         f"{v} = [i * {n} for i in range({n2})]\nprint({v})",
         f"import math\nprint(math.sqrt({n}))",
+        # 12+ additional templates
+        f'def {f}({v}, {v2}={n}):\n    return {v} + {v2}',
+        f'def {f}({v}="{s}"):\n    print(f"Hello {{{v}}}")',
+        f"for {v} in range({n}):\n    for {v2} in range({n2}):\n        print({v} + {v2})",
+        f'print(f"{s}: {{{v}}} -> {{{n}}}")',
+        f"{v} = [x for x in range({n}) if x % 2 == 0]\nprint(len({v}))",
+        f"{v} = {{i: i * {n} for i in range({n2})}}\nprint({v})",
+        f"try:\n    {v} = {n} / {n2}\nfinally:\n    print('{s}')",
+        f"{f} = lambda {v}: {v} * {n}\nprint({f}({n2}))",
+        f'if {v} < {n}:\n    print("{s}")\nelif {v} == {n}:\n    print("{s2}")\nelse:\n    print("other")',
+        f"for idx, {v} in enumerate([{n}, {n2}, {n3}]):\n    print(idx, {v})",
+        f"class {c}:\n    def describe(self):\n        return f'{c}({n})'",
+        f"{v} = sorted([{n}, {n2}, {n3}], reverse=True)\nprint({v}[0])",
+        f"def {f}(*args):\n    return sum(args)\nprint({f}({n}, {n2}))",
     ]
 
 
@@ -60,6 +75,8 @@ TYPOS = {
     "else": ["esle", "els"],
     "except": ["exept", "excpet"],
     "class": ["clas", "calss"],
+    "finally": ["finaly", "fianlly"],
+    "lambda": ["lamdba", "lamba"],
 }
 
 
@@ -91,11 +108,16 @@ def m_bracket(code, r):
 
 
 def m_quote(code, r):
-    pos = [i for i, c in enumerate(code) if c == "'"]
-    if len(pos) < 2:
+    # Support both single and double quotes
+    cands = []
+    for q in ("'", '"'):
+        pos = [i for i, c in enumerate(code) if c == q]
+        if len(pos) >= 2:
+            cands.extend((i, q) for i in pos[1::2])
+    if not cands:
         return None
-    i = r.choice(pos[1::2])
-    return code[:i] + code[i + 1:], "Missing closing quote"
+    i, q = r.choice(cands)
+    return code[:i] + code[i + 1:], f"Missing closing quote ({q})"
 
 
 def m_indent(code, r):
@@ -104,7 +126,13 @@ def m_indent(code, r):
     if not idx:
         return None
     i = r.choice(idx)
-    lines[i] = lines[i][4:]
+    mode = r.choice(["strip", "two_spaces", "tab"])
+    if mode == "strip":
+        lines[i] = lines[i][4:]
+    elif mode == "two_spaces":
+        lines[i] = "  " + lines[i][4:]
+    else:
+        lines[i] = "\t" + lines[i][4:]
     return "\n".join(lines), "Incorrect indentation"
 
 
@@ -115,8 +143,14 @@ def m_eq(code, r):
 
 
 # (function, guaranteed to produce a syntax error?)
-MUTATIONS = [(m_typo, False), (m_colon, True), (m_bracket, True), (m_quote, True),
-             (m_indent, True), (m_eq, True)]
+MUTATIONS = [
+    (m_typo, False),
+    (m_colon, True),
+    (m_bracket, True),
+    (m_quote, True),
+    (m_indent, False),  # 2-space or tab can still parse in single-line blocks; checked below
+    (m_eq, True),
+]
 
 
 def parses(code):
@@ -151,10 +185,13 @@ def build(n, seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=5000)
+    ap.add_argument("--n", type=int, default=8000)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--merge", action="store_true",
-                    help="also keep pairs already in data/train.json")
+    ap.add_argument(
+        "--merge",
+        action="store_true",
+        help="also keep pairs already in data/train.json",
+    )
     args = ap.parse_args()
 
     data = build(args.n, args.seed)

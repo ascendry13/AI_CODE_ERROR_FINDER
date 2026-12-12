@@ -5,7 +5,4 @@ venv/
 .venv/
 .env
 .env.*
-*.zip
-model/saved_model/
-model/tokenizer/
-model/training_log.json
+!.env.example

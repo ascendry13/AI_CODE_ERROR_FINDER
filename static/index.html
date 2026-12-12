@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Code Error Finder</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <span id="lang-icon" class="lang-badge">AI</span>
+        <div>
+          <h1 id="app-title">AI Code Error Finder</h1>
+          <p id="app-tagline" class="tagline">
+            Automatic language detection with inline diagnostics and one-click repair.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="select-wrap" for="language-select">
+          <span>Language</span>
+          <select id="language-select" aria-label="Select programming language"></select>
+        </label>
+        <button id="starter-btn" type="button" class="btn secondary" title="Load starter buggy snippet">
+          Load Buggy Example
+        </button>
+        <button id="analyze-btn" type="button" class="btn primary">
+          <span id="analyze-label">Analyze &amp; Fix</span>
+          <span id="analyze-spinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast hidden" role="alert"></div>
+
+    <main class="workspace">
+      <section class="panel glass editor-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span id="file-label" class="file-pill">snippet.txt</span>
+            <span id="counts-badge" class="counts-badge">0 errors, 0 warnings</span>
+          </div>
+          <div class="panel-actions">
+            <span id="shortcut-hint" class="hint">Ctrl+Enter to Analyze</span>
+            <button id="undo-btn" type="button" class="btn small secondary" disabled>Undo</button>
+          </div>
+        </div>
+        <div id="monaco-editor" class="monaco-box"></div>
+      </section>
+
+      <section class="panel glass diff-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Suggested Fix (Diff)</span>
+            <span id="validation-badge" class="val-badge neutral">Not analyzed</span>
+          </div>
+          <div class="panel-actions">
+            <button id="apply-btn" type="button" class="btn small success" disabled>Apply Fix</button>
+            <button id="copy-btn" type="button" class="btn small secondary" disabled>Copy</button>
+          </div>
+        </div>
+        <div id="monaco-diff" class="monaco-box"></div>
+      </section>
+    </main>
+
+    <section class="bottom-grid">
+      <div class="panel glass problems-panel">
+        <div class="panel-header">
+          <span class="panel-title">Problems</span>
+          <span id="detected-lang-pill" class="file-pill hidden"></span>
+        </div>
+        <ul id="problems-list" class="problems-list">
+          <li class="empty-state">Run <strong>Analyze &amp; Fix</strong> to inspect inline errors and warnings.</li>
+        </ul>
+      </div>
+
+      <div class="panel glass explanation-panel">
+        <div class="panel-header">
+          <span class="panel-title">Explanation</span>
+        </div>
+        <p id="explanation-text" class="explanation-text">
+          Paste code in any language, click <strong>Analyze &amp; Fix</strong>, and review the diff before applying.
+        </p>
+        <p id="validation-detail" class="validation-detail"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/loader.js"></script>
+  <script src="/static/themes.js"></script>
+  <script src="/static/scene.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

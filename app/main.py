@@ -72,11 +72,11 @@ def serve_index():
 
 @app.get("/health")
 def health():
-    api_key, _, explicit_model = get_config()
+    api_key, _, model = get_config()
     return {
         "status": "ok",
         "api_key_configured": is_api_key_configured(api_key),
-        "model": explicit_model or "auto (Gemini Flash)",
+        "model": model,
     }
 
 

@@ -11,7 +11,7 @@ Developers and students frequently lose time debugging syntax mistakes, typos, o
 
 ## 3. Methodology
 1. **Prompt & Structured Output (`app/prompts.py`, `app/llm.py`):** User code is wrapped in `<USER_CODE>...</USER_CODE>` boundaries and sent to Gemini's OpenAI-compatible endpoint (`temperature=0.1`, `response_format={"type": "json_object"}`). Invalid JSON triggers one automatic retry.
-2. **Dynamic Model Selection (`app/llm.py`):** Queries `/models` at runtime to pick a current fast free-tier Gemini Flash model unless overridden by `LLM_MODEL`.
+2. **Model Selection & Fallback (`app/llm.py`):** Uses `LLM_MODEL` (default `gemini-2.5-flash`) and automatically falls back through `gemini-3.5-flash-lite`, `gemini-flash-latest`, and `gemini-2.5-flash-lite` if a model returns HTTP 404.
 3. **Non-Executing Validation (`app/validators.py`):** Writes `fixed_code` to an isolated `TemporaryDirectory` and runs syntax-only checks with a 5-second timeout.
 4. **IDE Feedback (`static/`):** Maps returned `{line, column, severity, message, fix}` items to Monaco markers, gutter icons, a clickable Problems list, and a side-by-side diff with Apply Fix and Undo.
 

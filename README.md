@@ -8,7 +8,7 @@ An IDE-style web app that detects syntax, runtime, and logic errors in **any pro
 - **IDE-Style Monaco Editor:** Syntax highlighting, line numbers, minimap, bracket matching, red/yellow inline squiggles, hover tooltips with suggested fixes, gutter icons, and a clickable **Problems** panel.
 - **Side-by-Side Diff & One-Click Repair:** Monaco `DiffEditor` highlights changed lines with **Apply Fix**, **Undo**, and **Copy** controls plus a plain-language explanation.
 - **17 Language Themes + 3D Animated UI:** Selecting Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, PHP, Ruby, Kotlin, Swift, SQL, HTML, CSS, or Auto-detect smoothly updates the accent palette, header, starter buggy snippet, and Three.js 3D background geometry.
-- **Dynamic Gemini Flash Discovery:** Uses Gemini's OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/`), lists available models, selects a fast free-tier Flash model automatically, and retries once on malformed JSON.
+- **Gemini Flash with 404 Fallback:** Uses Gemini's OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`), defaulting to `gemini-2.5-flash` with automatic fallback (`gemini-3.5-flash-lite`, `gemini-flash-latest`, `gemini-2.5-flash-lite`) and 1 retry on malformed JSON.
 - **Non-Executing Syntax Validation:** Best-effort syntax checking on the fixed code without ever running user code (`ast.parse`, `node --check`, `gcc`/`g++ -fsyntax-only`, `php -l`, `gofmt -e`).
 - **Security & Rate Limiting:** Server-side `.env` key handling (never exposed to the browser), prompt-injection boundaries (`<USER_CODE>`), and a 20 req/min per-IP rate limit.
 
@@ -33,21 +33,13 @@ flowchart LR
 
 ## Quick Start (Local)
 
-1. Get a free Gemini API key at [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey).
-2. Run the one-click setup script in PowerShell:
-   ```powershell
-   .\run.ps1
+1. Get a free Gemini API key at [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) and place `LLM_API_KEY=your_key` in `.env` (copy `.env.example` to `.env`).
+2. Install dependencies and run:
+   ```bash
+   pip install -r requirements.txt
+   python run.py
    ```
-   On first run, `run.ps1` creates `.env` from `.env.example`. Paste your `LLM_API_KEY` into `.env` and run `.\run.ps1` again to launch at `http://127.0.0.1:8001`.
-
-Or run manually:
-```powershell
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env   # then add your LLM_API_KEY
-uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
-```
+   This starts the server at `http://127.0.0.1:8001` and opens your browser.
 
 ## API Documentation
 
@@ -57,7 +49,7 @@ Returns server status and whether `LLM_API_KEY` is configured (never exposes the
 {
   "status": "ok",
   "api_key_configured": true,
-  "model": "auto (Gemini Flash)"
+  "model": "gemini-2.5-flash"
 }
 ```
 

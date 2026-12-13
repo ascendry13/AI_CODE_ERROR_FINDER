@@ -1,4 +1,4 @@
-"""Gemini OpenAI-compatible LLM client with dynamic model discovery and JSON retry."""
+"""Gemini OpenAI-compatible LLM client with model fallback and structured JSON retry."""
 
 import json
 import os
@@ -12,10 +12,10 @@ from app.security import is_api_key_configured, sanitize_error_message
 
 load_dotenv()
 
-DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_MODEL = "gemini-2.5-flash"
+FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash-lite")
 REQUEST_TIMEOUT_SECONDS = 45.0
-
-_cached_model: str | None = None
 
 
 class LLMError(Exception):
@@ -42,65 +42,36 @@ class MalformedModelOutputError(LLMError):
     """Raised when the model fails to return valid structured JSON after retry."""
 
 
-def get_config() -> tuple[str, str, str | None]:
-    """Return (api_key, base_url, explicit_model_or_none)."""
+def get_config() -> tuple[str, str, str]:
+    """Return (api_key, normalized_base_url, model_name)."""
     api_key = os.environ.get("LLM_API_KEY", "").strip()
-    base_url = os.environ.get("LLM_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL
-    if not base_url.endswith("/"):
-        base_url += "/"
-    model = os.environ.get("LLM_MODEL", "").strip() or None
+    base_url = (os.environ.get("LLM_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL).rstrip("/")
+    model = os.environ.get("LLM_MODEL", "").strip() or DEFAULT_MODEL
+    if model.startswith("models/"):
+        model = model[len("models/"):]
     return api_key, base_url, model
 
 
-def pick_best_flash_model(model_ids: list[str]) -> str:
-    """Select a current fast free-tier Gemini Flash model from provider `/models` output."""
-    cleaned = [m.split("/")[-1] for m in model_ids if m]
-    preferred_prefixes = (
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-1.5-flash",
-    )
-    for prefix in preferred_prefixes:
-        for mid in cleaned:
-            if mid == prefix:
-                return mid
-        for mid in cleaned:
-            if mid.startswith(prefix) and "lite" not in mid and "thinking" not in mid:
-                return mid
+def parse_provider_error(status_code: int, raw_text: str) -> str:
+    """Extract a short, readable, secret-free error message from provider responses."""
+    msg = ""
+    try:
+        parsed = json.loads(raw_text)
+        if isinstance(parsed, list) and parsed:
+            parsed = parsed[0]
+        if isinstance(parsed, dict):
+            err = parsed.get("error")
+            if isinstance(err, dict):
+                msg = str(err.get("message") or err.get("status") or "")
+            elif isinstance(err, str):
+                msg = err
+            if not msg:
+                msg = str(parsed.get("message") or parsed.get("detail") or "")
+    except (json.JSONDecodeError, TypeError, ValueError):
+        msg = " ".join((raw_text or "").split())
 
-    for mid in cleaned:
-        if "gemini" in mid and "flash" in mid and "image" not in mid and "tts" not in mid:
-            return mid
-
-    if cleaned:
-        return cleaned[0]
-    raise LLMError("No models returned by the LLM provider.")
-
-
-async def resolve_model(client: httpx.AsyncClient, api_key: str, base_url: str) -> str:
-    """Return explicit LLM_MODEL or discover the best Flash model from `/models`."""
-    global _cached_model
-    explicit = os.environ.get("LLM_MODEL", "").strip()
-    if explicit:
-        return explicit
-    if _cached_model:
-        return _cached_model
-
-    resp = await client.get(
-        f"{base_url}models",
-        headers={"Authorization": f"Bearer {api_key}"},
-    )
-    if resp.status_code in (401, 403):
-        raise InvalidApiKeyError("The configured LLM_API_KEY was rejected by the provider.")
-    if resp.status_code == 429:
-        raise UpstreamRateLimitError("Provider rate limit reached while listing models.")
-    if resp.status_code >= 400:
-        raise LLMError(f"Failed to list models (HTTP {resp.status_code}).")
-
-    payload = resp.json()
-    ids = [item.get("id", "") for item in payload.get("data", []) if isinstance(item, dict)]
-    _cached_model = pick_best_flash_model(ids)
-    return _cached_model
+    cleaned = sanitize_error_message(msg) if msg else f"HTTP {status_code}"
+    return f"Gemini says: {cleaned}"
 
 
 def _strip_code_fences(text: str) -> str:
@@ -139,6 +110,7 @@ def parse_and_normalize_response(
             line = 1
         if max_lines is not None and max_lines >= 1:
             line = min(line, max_lines)
+
         col = err.get("column")
         if col is not None:
             try:
@@ -171,14 +143,14 @@ def parse_and_normalize_response(
     }
 
 
-async def _call_chat_completion(
+async def _post_chat(
     client: httpx.AsyncClient,
     base_url: str,
     api_key: str,
     model: str,
     code: str,
     language: str,
-) -> str:
+) -> httpx.Response:
     body = {
         "model": model,
         "temperature": 0.1,
@@ -188,22 +160,39 @@ async def _call_chat_completion(
             {"role": "user", "content": build_user_prompt(code, language)},
         ],
     }
-    resp = await client.post(
-        f"{base_url}chat/completions",
+    return await client.post(
+        f"{base_url}/chat/completions",
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
         },
         json=body,
     )
+
+
+async def _call_chat_completion(
+    client: httpx.AsyncClient,
+    base_url: str,
+    api_key: str,
+    model: str,
+    code: str,
+    language: str,
+) -> str:
+    candidates = [model] + [m for m in FALLBACK_MODELS if m != model]
+    resp = None
+    for idx, candidate in enumerate(candidates):
+        resp = await _post_chat(client, base_url, api_key, candidate, code, language)
+        if resp.status_code == 404 and idx < len(candidates) - 1:
+            continue
+        break
+
+    assert resp is not None
     if resp.status_code in (401, 403):
         raise InvalidApiKeyError("Invalid LLM_API_KEY. Please verify your Gemini API key.")
     if resp.status_code == 429:
         raise UpstreamRateLimitError("Gemini API rate limit reached. Please wait a moment and retry.")
     if resp.status_code >= 400:
-        raise LLMError(
-            f"LLM provider error (HTTP {resp.status_code}): {sanitize_error_message(resp.text)}"
-        )
+        raise LLMError(parse_provider_error(resp.status_code, resp.text))
 
     payload = resp.json()
     choices = payload.get("choices") or []
@@ -214,7 +203,7 @@ async def _call_chat_completion(
 
 async def analyze_and_fix(code: str, language: str = "auto") -> dict:
     """Analyze and fix `code` via Gemini OpenAI-compatible API, retrying once on invalid JSON."""
-    api_key, base_url, _ = get_config()
+    api_key, base_url, model = get_config()
     if not is_api_key_configured(api_key):
         raise MissingApiKeyError(
             "LLM_API_KEY is not configured. Add your Gemini API key to .env and restart."
@@ -223,7 +212,6 @@ async def analyze_and_fix(code: str, language: str = "auto") -> dict:
     max_lines = max(1, len(code.splitlines()))
     try:
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
-            model = await resolve_model(client, api_key, base_url)
             for attempt in range(2):
                 raw_text = await _call_chat_completion(
                     client, base_url, api_key, model, code, language

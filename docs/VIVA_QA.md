@@ -3,11 +3,11 @@
 1. **Why did you use a hosted LLM (Gemini API) instead of fine-tuning a small local model?**
    A hosted LLM like Gemini Flash supports all programming languages out of the box (syntax, runtime, and logic errors) with zero training time and works on free-tier CPU hosting like Render without needing a GPU.
 
-2. **Why use Gemini's OpenAI-compatible endpoint (`generativelanguage.googleapis.com/v1beta/openai/`)?**
-   It uses standard `/models` and `/chat/completions` JSON schemas via `httpx`, making the client clean, vendor-portable, and easy to mock in tests.
+2. **Why use Gemini's OpenAI-compatible endpoint (`generativelanguage.googleapis.com/v1beta/openai`)?**
+   It uses standard `/chat/completions` JSON schemas via `httpx`, making the client clean, vendor-portable, and easy to mock in tests.
 
-3. **Why does `app/llm.py` query `/models` instead of hardcoding a single model name?**
-   Free-tier model names evolve over time. Querying `/models` dynamically selects a current fast Gemini Flash model while still allowing `LLM_MODEL` to override it.
+3. **How does `app/llm.py` handle deprecated or unavailable model IDs?**
+   It uses `LLM_MODEL` (default `gemini-2.5-flash`, stripping any `models/` prefix) and automatically falls back through `gemini-3.5-flash-lite`, `gemini-flash-latest`, and `gemini-2.5-flash-lite` on HTTP 404.
 
 4. **How do you guarantee structured JSON output from the LLM?**
    `app/llm.py` sets `response_format={"type": "json_object"}` and `temperature=0.1`, strips accidental markdown code fences, validates required fields in `parse_and_normalize_response()`, and retries once if JSON parsing fails.

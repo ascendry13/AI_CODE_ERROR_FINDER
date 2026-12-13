@@ -1,13 +1,25 @@
 import json
 
+import httpx
 import pytest
 
 import app.llm as llm
 
 
-def test_pick_best_flash_model():
-    models = ["models/gemini-1.5-pro", "models/gemini-2.0-flash", "models/gemini-2.5-flash"]
-    assert llm.pick_best_flash_model(models) == "gemini-2.5-flash"
+def test_get_config_strips_prefix_and_trailing_slash(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "models/gemini-2.5-flash")
+    monkeypatch.setenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+    _, base_url, model = llm.get_config()
+    assert base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert model == "gemini-2.5-flash"
+
+
+def test_parse_provider_error_handles_json_array_and_object():
+    arr_err = json.dumps([{"error": {"code": 404, "message": "Model not found"}}])
+    assert llm.parse_provider_error(404, arr_err) == "Gemini says: Model not found"
+
+    obj_err = json.dumps({"error": {"message": "Invalid argument"}})
+    assert llm.parse_provider_error(400, obj_err) == "Gemini says: Invalid argument"
 
 
 def test_parse_and_normalize_response_with_fences():
@@ -37,6 +49,28 @@ def test_parse_clamps_out_of_range_line_numbers():
     )
     parsed = llm.parse_and_normalize_response(raw, "python", max_lines=3)
     assert parsed["errors"][0]["line"] == 3
+
+
+@pytest.mark.asyncio
+async def test_404_falls_back_to_next_gemini_model(monkeypatch):
+    seen_models = []
+
+    async def fake_post(_client, _base_url, _api_key, model, _code, _lang):
+        seen_models.append(model)
+        if model == "gemini-2.5-flash":
+            return httpx.Response(404, json=[{"error": {"message": "not found"}}])
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": '{"language":"python","errors":[],"fixed_code":"print(1)","explanation":"OK"}'}}]},
+        )
+
+    monkeypatch.setattr(llm, "_post_chat", fake_post)
+    async with httpx.AsyncClient() as client:
+        content = await llm._call_chat_completion(
+            client, llm.DEFAULT_BASE_URL, "fake-key", "gemini-2.5-flash", "print(1)", "python"
+        )
+    assert seen_models == ["gemini-2.5-flash", "gemini-3.5-flash-lite"]
+    assert "print(1)" in content
 
 
 @pytest.mark.asyncio

@@ -1,113 +1,186 @@
 # AI Code Error Finder
 
-An IDE-style web app that detects syntax, runtime, and logic errors in **any programming language** using the **Gemini API**, marks errors inline in Monaco Editor, displays a side-by-side diff with one-click Apply/Undo, and verifies fixed code with non-executing syntax validators.
+An IDE-style web app that finds and fixes errors in code written in **any programming language**. Paste your code, click **Analyze & Fix**, and see the problems marked inline on the exact lines, a side-by-side diff of the corrected code, and a plain-language explanation. Apply the fix with one click.
 
-- **Live Demo:** `[Add your Render URL here after deploying]`
+**Live demo:** https://ai-code-error-finder.onrender.com
+*(Free hosting: the first load after a period of inactivity can take about 50 seconds.)*
+
+---
 
 ## Features
-- **IDE-Style Monaco Editor:** Syntax highlighting, line numbers, minimap, bracket matching, red/yellow inline squiggles, hover tooltips with suggested fixes, gutter icons, and a clickable **Problems** panel.
-- **Side-by-Side Diff & One-Click Repair:** Monaco `DiffEditor` highlights changed lines with **Apply Fix**, **Undo**, and **Copy** controls plus a plain-language explanation.
-- **17 Language Themes + 3D Animated UI:** Selecting Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, PHP, Ruby, Kotlin, Swift, SQL, HTML, CSS, or Auto-detect smoothly updates the accent palette, header, starter buggy snippet, and Three.js 3D background geometry.
-- **Gemini Flash with 404 Fallback:** Uses Gemini's OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`), defaulting to `gemini-2.5-flash` with automatic fallback (`gemini-3.5-flash-lite`, `gemini-flash-latest`, `gemini-2.5-flash-lite`) and 1 retry on malformed JSON.
-- **Non-Executing Syntax Validation:** Best-effort syntax checking on the fixed code without ever running user code (`ast.parse`, `node --check`, `gcc`/`g++ -fsyntax-only`, `php -l`, `gofmt -e`).
-- **Security & Rate Limiting:** Server-side `.env` key handling (never exposed to the browser), prompt-injection boundaries (`<USER_CODE>`), and a 20 req/min per-IP rate limit.
 
-## Architecture
+- **Any language.** Automatic language detection plus a language selector (Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, PHP, Ruby, Kotlin, Swift, SQL, HTML, CSS).
+- **IDE-like editor.** Monaco Editor (the engine behind VS Code) with syntax highlighting, line numbers, and minimap.
+- **Inline diagnostics.** Red and yellow squiggles on the exact lines, hover tooltips with the suggested fix, and a clickable **Problems** panel.
+- **Corrected code in a diff view.** Original vs. fixed side by side, with **Apply Fix**, **Undo**, and **Copy**.
+- **Syntax validation.** The fixed code is checked without ever being executed, for languages whose checker is installed (see below).
+- **3D animated UI.** A Three.js background scene with a different theme and 3D shapes for each language. It pauses when the tab is hidden, is lighter on mobile, respects reduced-motion settings, and falls back to a gradient if WebGL is unavailable.
+- **Safe by design.** The API key stays on the server, input is size-limited, requests are rate-limited, and user code is treated strictly as data in the prompt.
+- **Keyboard shortcut.** `Ctrl+Enter` (or `Cmd+Enter`) runs the analysis.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    B["Browser (Monaco Editor + DiffEditor + Three.js 3D)"] -->|POST /fix| API["FastAPI (app/main.py)"]
-    API -->|Rate Limit 20/min| SEC["app/security.py"]
-    API -->|Structured JSON + Retry| LLM["Gemini API (app/llm.py + app/prompts.py)"]
-    API -->|Syntax Check (No Exec)| VAL["app/validators.py"]
-    VAL -->|ast.parse / node / gcc / g++ / php / gofmt| TMP["Temp Dir (5s timeout)"]
-    API -->|Diagnostics + Diff + Validation| B
+    A[Browser: Monaco editor + Three.js UI] -->|POST /fix| B[FastAPI backend]
+    B --> C[Input checks + rate limiter]
+    C --> D[Prompt builder]
+    D --> E[Gemini API]
+    E --> F[Structured JSON: errors + fixed code]
+    F --> G[Syntax validator - no code execution]
+    G --> B
+    B -->|errors, fixed code, explanation, validation| A
 ```
 
-## Tech Stack
-- **Backend:** Python 3.11, FastAPI, Uvicorn, HTTPX, Pydantic, python-dotenv
-- **LLM:** Google Gemini API (OpenAI-compatible endpoint, `temperature=0.1`, structured JSON)
-- **Frontend:** Vanilla HTML/CSS/JS, Monaco Editor (`0.52.0`), Three.js (`0.149.0`)
-- **Validators:** `ast.parse`, `node --check`, `gcc -fsyntax-only`, `g++ -fsyntax-only`, `php -l`, `gofmt -e`
-- **Testing & Deployment:** `pytest`, Docker, Render (`render.yaml`)
+1. The browser sends the code and language to `POST /fix`.
+2. The backend validates the input, applies the rate limit, and builds a prompt that wraps the user's code as data.
+3. The Gemini API (through its OpenAI-compatible endpoint) returns structured JSON: each error with a line number, message and fix, plus the full corrected code.
+4. The backend clamps line numbers to the code's length, computes the changed lines, and runs a syntax check on the fixed code where a checker exists.
+5. The UI draws the squiggles, fills the Problems panel, and shows the diff.
 
-## Quick Start (Local)
+## Tech stack
 
-1. Get a free Gemini API key at [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) and place `LLM_API_KEY=your_key` in `.env` (copy `.env.example` to `.env`).
-2. Install dependencies and run:
-   ```bash
-   pip install -r requirements.txt
-   python run.py
-   ```
-   This starts the server at `http://127.0.0.1:8001` and opens your browser.
+| Layer | Technology |
+|---|---|
+| Backend | Python, FastAPI, Uvicorn, httpx |
+| AI | Google Gemini API (OpenAI-compatible endpoint) |
+| Editor | Monaco Editor |
+| 3D / UI | Three.js, HTML, CSS, JavaScript (no build step) |
+| Validation | `ast`, `node --check`, `gcc`/`g++ -fsyntax-only`, `php -l`, `gofmt -e` |
+| Tests | pytest |
+| Deployment | Docker, Render |
 
-## API Documentation
+## Quick start (local)
 
-### `GET /health`
-Returns server status and whether `LLM_API_KEY` is configured (never exposes the key):
-```json
-{
-  "status": "ok",
-  "api_key_configured": true,
-  "model": "gemini-2.5-flash"
-}
+**Requirements:** Python 3.10+ and a free Gemini API key from https://aistudio.google.com/apikey
+
+```bash
+git clone https://github.com/ascendry13/AI_CODE_ERROR_FINDER.git
+cd AI_CODE_ERROR_FINDER
+pip install -r requirements.txt
 ```
+
+Create a file named `.env` in the project folder:
+
+```
+LLM_API_KEY=your_gemini_api_key
+LLM_MODEL=gemini-2.5-flash
+```
+
+Then run:
+
+```bash
+python run.py
+```
+
+The app opens at http://127.0.0.1:8001.
+
+> Never commit `.env` or share your API key. `.env` is already in `.gitignore`.
+
+### Configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `LLM_API_KEY` | Yes | Your Gemini API key (read only on the server) |
+| `LLM_MODEL` | No | Chat model to use. Default: `gemini-2.5-flash` |
+| `LLM_BASE_URL` | No | Default: `https://generativelanguage.googleapis.com/v1beta/openai` |
+
+## API
 
 ### `POST /fix`
+
 Request:
+
 ```json
-{
-  "code": "for i in range(3)\n    pritn(i)",
-  "language": "python"
-}
+{ "code": "def add(a, b)\n    return a + b", "language": "auto" }
 ```
-Response:
+
+Response (shape):
+
 ```json
 {
   "language": "python",
   "errors": [
-    {
-      "line": 1,
-      "column": 18,
-      "severity": "error",
-      "message": "Missing colon after for-loop header",
-      "fix": "Add ':' at the end of line 1"
-    }
+    { "line": 1, "column": 1, "severity": "error", "message": "Missing ':' after function definition", "fix": "def add(a, b):" }
   ],
-  "fixed_code": "for i in range(3):\n    print(i)",
-  "explanation": "Added the missing ':' and fixed the 'pritn' typo.",
-  "changed_lines": [1, 2],
-  "validation": {
-    "checked": true,
-    "valid": true,
-    "tool": "ast.parse",
-    "message": "Syntax is valid"
-  }
+  "fixed_code": "def add(a, b):\n    return a + b",
+  "explanation": "Added the missing colon on line 1.",
+  "changed_lines": [1],
+  "validation": { "checked": true, "valid": true, "tool": "ast.parse", "message": "Valid" }
 }
 ```
 
-## Supported Languages & Validation
-- **Editor & LLM Analysis (17 modes):** Auto-detect, Python, JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, PHP, Ruby, Kotlin, Swift, SQL, HTML, CSS.
-- **Syntax Validators:** Python (`ast.parse`), JavaScript (`node --check`), C (`gcc -fsyntax-only`), C++ (`g++ -fsyntax-only`), PHP (`php -l`), Go (`gofmt -e`). All run in an isolated temp directory with a 5-second timeout and **never execute user code**. If a tool is missing, `checked` is `false` with `"validator not available for this language"`.
+Limits: code must be non-empty and at most 8,000 characters; 20 requests per minute per IP.
 
-## Deployment (Render Free Docker Service)
-1. Push this repository to GitHub.
-2. In [Render](https://render.com), click **New -> Blueprint** (or **Web Service -> Docker**) and connect your repository (uses [render.yaml](render.yaml) and [Dockerfile](Dockerfile)).
-3. Set the `LLM_API_KEY` environment variable in Render's dashboard.
-4. Deploy and verify `https://<your-app>.onrender.com/health` returns `"api_key_configured": true`.
-5. Test analyzing a snippet in the UI, then add your live URL at the top of this README.
-> **Note:** Render's free tier sleeps after inactivity; the first request after sleep can take ~50 seconds to wake up.
+### `GET /health`
+
+Returns the service status and whether an API key is configured (never the key itself).
+
+## Syntax validation
+
+The fixed code is never executed. Where the checker is installed, it is only parsed:
+
+| Language | Checker |
+|---|---|
+| Python | `ast.parse` |
+| JavaScript | `node --check` |
+| C / C++ | `gcc` / `g++ -fsyntax-only` |
+| PHP | `php -l` |
+| Go | `gofmt -e` |
+
+If no checker is available for a language, the UI shows **not checked** instead of guessing.
+
+## Project structure
+
+```
+AI_CODE_ERROR_FINDER/
+├── run.py              # starts the app
+├── app/
+│   ├── main.py         # FastAPI routes
+│   ├── llm.py          # Gemini client, JSON parsing, retries
+│   ├── prompts.py      # prompt templates
+│   ├── validators.py   # syntax checks and changed-line diff
+│   └── security.py     # rate limiter and secret redaction
+├── static/
+│   ├── index.html      # page
+│   ├── app.js          # editor, markers, diff, Apply/Undo
+│   ├── themes.js       # per-language themes and sample snippets
+│   ├── scene.js        # Three.js 3D scenes
+│   └── style.css
+├── tests/              # pytest suite
+├── docs/               # ABOUT.md, VIVA_QA.md
+├── Dockerfile
+└── render.yaml
+```
+
+## Run the tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
+## Deploy (Render)
+
+1. Push the repo to GitHub.
+2. On https://render.com choose **New → Blueprint** and select the repo (it reads `render.yaml`), or create a **Web Service** with the **Docker** runtime.
+3. Add the environment variables `LLM_API_KEY` (your key) and optionally `LLM_MODEL`.
+4. Deploy, then open `/health` to confirm the service is up.
 
 ## Limitations
-- **LLM accuracy:** Hosted LLMs can occasionally miss subtle bugs or suggest imperfect fixes; always review the diff before applying.
-- **Syntax-only validation:** Local validators check syntax only—they do not run unit tests or catch semantic/business-logic bugs.
-- **Single-file snippets:** Inputs are capped at 8,000 characters; multi-file project context is out of scope.
-- **Free-tier limits:** Subject to Gemini API free-tier rate limits and Render free-tier cold starts.
 
-## Future Work
-- Multi-file / repository context uploads
-- Optional unit-test generation alongside fixes
-- Custom user-configurable lint rules
+- The fixes come from a large language model, so they can be wrong. Always review the diff before applying a fix.
+- Validation checks syntax only. It does not prove the program behaves correctly.
+- Works on single files or snippets, not whole multi-file projects.
+- The free Gemini tier has rate limits, and the free Render tier sleeps when idle.
+
+## Future work
+
+- Multi-file project support
+- Unit-test generation for the fixed code
+- Optional local-model backend
+- Additional language validators
 
 ## License
-MIT — see [LICENSE](LICENSE).
+
+MIT. See [LICENSE](LICENSE).

@@ -89,7 +89,7 @@ async def fix_endpoint(payload: FixRequest, request: Request):
             detail="Rate limit exceeded (20 requests per minute). Please wait a moment.",
         )
 
-    code = payload.code
+    code = payload.code.replace("\r\n", "\n")
     if not code or not code.strip():
         raise HTTPException(status_code=400, detail="Code input cannot be empty.")
     if len(code) > MAX_CODE_CHARS:

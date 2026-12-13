@@ -9,6 +9,9 @@
   const applyBtn = document.getElementById("apply-btn");
   const copyBtn = document.getElementById("copy-btn");
   const toast = document.getElementById("toast");
+  const toastMsg = document.getElementById("toast-msg");
+  const toastClose = document.getElementById("toast-close");
+  const diffPanel = document.querySelector(".diff-panel");
   const langIcon = document.getElementById("lang-icon");
   const appTitle = document.getElementById("app-title");
   const appTagline = document.getElementById("app-tagline");
@@ -30,13 +33,24 @@
   let loadingTimer = null;
 
   function showToast(msg) {
-    toast.textContent = msg;
+    toastMsg.textContent = msg;
     toast.classList.remove("hidden");
   }
 
   function clearToast() {
-    toast.textContent = "";
+    toastMsg.textContent = "";
     toast.classList.add("hidden");
+  }
+
+  function triggerSuccessPulse() {
+    if (window.SceneController) {
+      window.SceneController.triggerSuccess();
+    }
+    if (diffPanel) {
+      diffPanel.classList.remove("success-pulse");
+      void diffPanel.offsetWidth;
+      diffPanel.classList.add("success-pulse");
+    }
   }
 
   function populateLanguages() {
@@ -265,9 +279,7 @@
       applyBtn.disabled = !lastFixedCode;
       copyBtn.disabled = !lastFixedCode;
 
-      if (window.SceneController) {
-        window.SceneController.triggerSuccess();
-      }
+      triggerSuccessPulse();
     } catch (err) {
       showToast(err.message || "Failed to reach the analysis server.");
     } finally {
@@ -310,11 +322,27 @@
       updateDiffView(initialCfg.starterCode, initialCfg.starterCode, "auto");
 
       editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, runAnalyze);
+      editor.onDidChangeModelContent(() => {
+        clearToast();
+      });
       window.__IDE_READY__ = true;
     });
   }
 
+  toastClose.addEventListener("click", clearToast);
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !analyzeBtn.disabled) {
+      if (document.activeElement && document.activeElement.closest("#monaco-editor")) {
+        return;
+      }
+      e.preventDefault();
+      runAnalyze();
+    }
+  });
+
   languageSelect.addEventListener("change", () => {
+    clearToast();
     applyTheme(languageSelect.value, true);
     detectedLangPill.classList.add("hidden");
   });

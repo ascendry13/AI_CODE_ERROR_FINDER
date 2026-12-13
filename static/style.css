@@ -207,12 +207,39 @@ select#language-select option {
 }
 
 .toast {
-  padding: 11px 16px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: rgba(239, 68, 68, 0.18);
   border: 1px solid var(--red);
   color: #fecaca;
   font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: #fecaca;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+@keyframes successPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  }
+}
+
+.panel.success-pulse {
+  animation: successPulse 0.8s ease-out;
 }
 
 .workspace {

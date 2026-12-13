@@ -111,14 +111,18 @@ def _strip_code_fences(text: str) -> str:
     return stripped.strip()
 
 
-def parse_and_normalize_response(raw_text: str, requested_language: str) -> dict:
+def parse_and_normalize_response(
+    raw_text: str,
+    requested_language: str,
+    max_lines: int | None = None,
+) -> dict:
     """Parse structured JSON from the LLM and normalize fields."""
     cleaned = _strip_code_fences(raw_text)
     data = json.loads(cleaned)
     if not isinstance(data, dict):
         raise ValueError("Response JSON must be an object.")
-    if "fixed_code" not in data or not isinstance(data["fixed_code"], str):
-        raise ValueError("Missing string field 'fixed_code'.")
+    if "fixed_code" not in data or not isinstance(data["fixed_code"], str) or not data["fixed_code"].strip():
+        raise ValueError("Missing non-empty string field 'fixed_code'.")
 
     raw_errors = data.get("errors", [])
     if not isinstance(raw_errors, list):
@@ -133,6 +137,8 @@ def parse_and_normalize_response(raw_text: str, requested_language: str) -> dict
             line = max(1, int(line))
         except (TypeError, ValueError):
             line = 1
+        if max_lines is not None and max_lines >= 1:
+            line = min(line, max_lines)
         col = err.get("column")
         if col is not None:
             try:
@@ -214,6 +220,7 @@ async def analyze_and_fix(code: str, language: str = "auto") -> dict:
             "LLM_API_KEY is not configured. Add your Gemini API key to .env and restart."
         )
 
+    max_lines = max(1, len(code.splitlines()))
     try:
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT_SECONDS) as client:
             model = await resolve_model(client, api_key, base_url)
@@ -222,7 +229,7 @@ async def analyze_and_fix(code: str, language: str = "auto") -> dict:
                     client, base_url, api_key, model, code, language
                 )
                 try:
-                    return parse_and_normalize_response(raw_text, language)
+                    return parse_and_normalize_response(raw_text, language, max_lines=max_lines)
                 except (json.JSONDecodeError, ValueError) as exc:
                     if attempt == 1:
                         raise MalformedModelOutputError(

@@ -19,11 +19,24 @@ def test_parse_and_normalize_response_with_fences():
       "explanation": "Added missing colon."
     }
     ```"""
-    parsed = llm.parse_and_normalize_response(raw, "auto")
+    parsed = llm.parse_and_normalize_response(raw, "auto", max_lines=2)
     assert parsed["language"] == "python"
     assert len(parsed["errors"]) == 1
     assert parsed["errors"][0]["severity"] == "error"
     assert "for i in range(3):" in parsed["fixed_code"]
+
+
+def test_parse_clamps_out_of_range_line_numbers():
+    raw = json.dumps(
+        {
+            "language": "python",
+            "errors": [{"line": 999, "column": None, "severity": "error", "message": "Err", "fix": "Fix"}],
+            "fixed_code": "print(1)",
+            "explanation": "Fixed.",
+        }
+    )
+    parsed = llm.parse_and_normalize_response(raw, "python", max_lines=3)
+    assert parsed["errors"][0]["line"] == 3
 
 
 @pytest.mark.asyncio

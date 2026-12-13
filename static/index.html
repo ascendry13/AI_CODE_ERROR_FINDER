@@ -36,7 +36,10 @@
       </div>
     </header>
 
-    <div id="toast" class="toast hidden" role="alert"></div>
+    <div id="toast" class="toast hidden" role="alert" aria-live="polite">
+      <span id="toast-msg"></span>
+      <button id="toast-close" type="button" class="toast-close" aria-label="Dismiss error">&times;</button>
+    </div>
 
     <main class="workspace">
       <section class="panel glass editor-panel">

@@ -27,7 +27,7 @@ flowchart LR
 ## Tech Stack
 - **Backend:** Python 3.11, FastAPI, Uvicorn, HTTPX, Pydantic, python-dotenv
 - **LLM:** Google Gemini API (OpenAI-compatible endpoint, `temperature=0.1`, structured JSON)
-- **Frontend:** Vanilla HTML/CSS/JS, Monaco Editor (`0.52.0`), Three.js (`0.170.0`)
+- **Frontend:** Vanilla HTML/CSS/JS, Monaco Editor (`0.52.0`), Three.js (`0.149.0`)
 - **Validators:** `ast.parse`, `node --check`, `gcc -fsyntax-only`, `g++ -fsyntax-only`, `php -l`, `gofmt -e`
 - **Testing & Deployment:** `pytest`, Docker, Render (`render.yaml`)
 
